@@ -80,7 +80,7 @@ cannot be transferred to the VTI instance on version-string equality.
 | Separate hosted credential run | Same commands and controls passed on hosted Linux; author-controlled reproduction in another environment, not independent reproduction |
 | Selected coverage | `authority.rs` 149/184 lines; `delegation.rs` 114/155 lines across two selected integration suites; branch coverage unmeasured |
 | Initial VTA rest build | Parallel build terminated by SIGKILL while compiling generated specification crates; cause not established as an upstream defect |
-| VTA retry | Single-job local retry and hosted baseline initiated with unchanged source, locks, feature profile and assertions; not yet admitted as a successful native observation |
+| Hosted VTA retry | Locked `rest` build completed. The library command timed out with 1,883 reported passes out of 2,103 scheduled tests and no final suite verdict. All 11 idempotency and 3 accepted-ID integration tests passed. Clippy exited 101 with 25 errors. |
 
 [Retained local and hosted credential observations](../evidence/dtg-engineering-baseline/credentials-2026-12-07/README.md)
 include exact command exits, runner revisions/digest, tool versions, timestamps,
@@ -101,6 +101,8 @@ case seeds an InFlight record after a completed effect and adjusts its creation
 time. Even when executed, that case establishes the native reaction to the seeded
 state, not atomicity or durability at an actual OS crash window. WP09 must preserve
 this distinction. This consumer-path review narrowed the oracle before admission.
+
+The [hosted retry](https://github.com/sankarshanmukhopadhyay/trust-protocol-interop-lab/actions/runs/47752289763) retained artifact `16032948023`. I verified the archive SHA-256 and every listed file digest. The partial library count is diagnostic only. Clippy diagnostics include unused items and needless returns. The Lab exercised `--lib`, while the pinned upstream `rest` lint lane uses `--all-targets`. Keep the failed result and evaluate that lane separately before deciding whether failures extend to the upstream contract.
 
 ## Supplemental analysis disposition
 
