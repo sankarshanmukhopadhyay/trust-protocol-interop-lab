@@ -141,7 +141,41 @@ the safe status here; their hashes identify the author-side originals.
 
 ## Gate and later-work disposition
 
-G1 remains open pending advisory and scope disposition and explicit admission decisions. No later work package is admitted merely because its issue is open.
+G1 remains open pending per-signal advisory applicability and acceptance of the
+bounded later-work admission decisions below. No later work package is admitted
+merely because its issue is open.
+
+The current scan record contains aggregate package/version counts and report digests,
+not a public per-advisory feature/path mapping. The observed `simd` backend narrows
+one local configuration only. Therefore the three unignored cargo-deny signals and
+the remaining cargo-audit inventory cannot be marked inapplicable or cleared for
+the exercised profile from this record. WP03 owns a redacted, package-specific
+applicability examination against the pinned `rest` graph and credential profiles;
+unknown applicability remains unresolved. No new upstream vulnerability finding or
+risk acceptance is inferred from these signals.
+
+### Provisional G1 execution decisions
+
+These decisions select the next bounded experiments; they do not satisfy G1 or
+prejudge their results. A package is admitted only for the stated claim and oracle.
+
+| Child | Decision | Claim and evidence boundary |
+|---|---|---|
+| #263 WP04 | Defer | No measured runtime workload or correctness observer; reopen for a named consumer latency/resource proposition. Build duration is not throughput. |
+| #264 WP05 | Reuse, defer expansion | Existing credential depth mutation and negative vectors establish sensitivity for that one guard, not general parser or property coverage. Reopen for a named untested parser/logic invariant. |
+| #265 WP06 | Admit bounded experiment | Test competing same-key Trust Task requests through the pinned VTA `rest` entry point; observe durable effect count and replay result. Eleven sequential idempotency tests do not settle a conflicting schedule. |
+| #266 WP07 | Defer broad security exercise | Retain the unresolved dependency signals in #262 and proof/authority controls as scoped observations. Admit a new boundary test only for a named exploit precondition through an exercised path; handle sensitive results privately. |
+| #267 WP08 | Defer | No instantiated external dependency and specified recovery contract for this baseline. Reopen on a named fault boundary and observable degraded outcome. |
+| #268 WP09 | Admit bounded experiment | Interrupt a disposable VTA process around the same-key effect persistence boundary; after restart compare durable state, response and effect count. Seeded InFlight plus controlled reopen does not establish crash behavior. If the harness cannot place and observe the interruption, report blocked, not PASS. |
+| #269 WP10 | Defer composition claim | Component results have no composed consumer/effect observer or effective-authority timeline. Reopen when an executable path with both is selected; do not promote component PASS. |
+
+The admitted WP06 and WP09 experiments share a persistence boundary but require
+different controls: a deterministic conflicting schedule and a real process
+interruption. Their observations may be reused across children only when the exact
+claim, configuration and consumer path match. WP11 must preserve independent
+reproduction as unestablished; WP12 must retain the absence of a comparable second
+implementation baseline until one is justified. These decisions limit the initial
+epoch without cancelling the deferred claims or implying that they were tested.
 
 | WP | Decision required after baseline reconciliation |
 |---|---|
