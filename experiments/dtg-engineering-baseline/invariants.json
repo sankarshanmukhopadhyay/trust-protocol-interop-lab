@@ -432,13 +432,13 @@
       },
       "coverage": "native-execution-pending",
       "reopening_condition": "G1 admits named observable target path and supplies missing controls.",
-      "observer": "target-native test assertions; persistent state where named by test",
+      "observer": "target-native dispatch/effect assertions over seeded interrupted state and controlled store reopen; no abrupt-crash claim",
       "preconditions": "Frozen source and exact tracked lock; disposable Linux, no real credentials; VTA rest feature profile.",
       "test_source": "vta-service/tests/it/idempotency_trust_task.rs",
       "oracles": {
         "positive": "Completed claim remains replayable under original key.",
         "negative": "Abandoned claim refuses repeating operation under same key.",
-        "boundary": "Exercise interruption before outcome recording across two lifetimes.",
+        "boundary": "Seed outcome-missing InFlight state after an effect, reopen the retained store, and test inside/past the grace. This does not exercise an actual OS crash window.",
         "indeterminate": "Read/write failure or missing effect observation cannot establish success.",
         "false_success": "Deliberately restored old claim-taking behavior must fail the effect-count oracle; no response-only PASS."
       }

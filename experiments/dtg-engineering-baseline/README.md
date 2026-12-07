@@ -87,8 +87,11 @@ execute Python cleanup, so discard that checkout after such an interruption.
 VTI runs the Linux VTA `rest` profile's library tests, canonical `it` integration
 modules for idempotent effects and accepted-ID persistence, and library Clippy. That
 profile does not establish other transports, VTC administration, mobile or TEE behavior.
-Existing integration tests inspect effect counts and restart retained stores; those
-assertions, not HTTP success alone, are the relevant evidence. Every executed test
+Existing integration tests inspect effect counts and reopen retained stores after
+controlled shutdown. The interrupted-outcome case injects an InFlight record after
+an effect and adjusts its creation time; it tests the native response to that state,
+not an actual OS crash window. Those assertions, not HTTP success alone, are the
+relevant evidence. Every executed test
 must still be mapped to the bounded oracle; a successful suite is not blanket compliance.
 
 Unsafe-word inventory is a source census (including comments), not confirmed unsafe

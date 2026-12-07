@@ -25,7 +25,11 @@ file hashes could therefore accompany incorrect target attribution.
 
 The corrected boundary checks explicit workflow inputs, member and manifest,
 actual checkout origin/HEAD, source-lock integrity and cleanliness, context identity,
-capture and export. It refuses stale output directories and unsupported targets.
+capture and export. Additional author-side negative controls exposed acceptance of
+altered observer descriptors, observation summaries and bundle schemas by the new
+export guard. These are now rejected as well; experimental-design attribution is
+preserved. This is a local evidence-validation correction, not an upstream defect.
+It refuses stale output directories and unsupported targets.
 Task/status manifests now explicitly characterize their existing September workflow
 target. This does not change the frozen November engineering epoch. New captures
 supersede attribution only for their own executions. Historical mismatched exports
@@ -91,6 +95,12 @@ Native execution reuses WP01 command capture. A distinct native workflow provide
 bounded compilation/test execution, always retaining failed observations; it does not
 replace or reinterpret acquisition evidence. Zero executed tests cannot establish
 coverage. Compiler process groups and build concurrency are bounded.
+
+The VTI restart tests reopen stores after controlled shutdown. Its interrupted-effect
+case seeds an InFlight record after a completed effect and adjusts its creation
+time. Even when executed, that case establishes the native reaction to the seeded
+state, not atomicity or durability at an actual OS crash window. WP09 must preserve
+this distinction. This consumer-path review narrowed the oracle before admission.
 
 ## Supplemental analysis disposition
 
