@@ -32,6 +32,8 @@ jobs:
     env:
       OPENVTC_CHECKOUT: ${{ github.workspace }}/build/current-openvtc
       OPENVTC_REVISION: ${{ inputs.target_revision }}
+      OPENVTC_REPOSITORY: ${{ inputs.target_repository }}
+      AB_MEMBER: ${{ inputs.member }}
     steps:
       - name: Checkout Interop Lab producer
         uses: actions/checkout@v7
@@ -41,6 +43,14 @@ jobs:
           python-version: '3.13'
       - name: Install evidence dependencies
         run: python -m pip install --disable-pip-version-check pyyaml
+      - name: Validate characterized member admission
+        run: >-
+          python scripts/run_current_openvtc_ab_member.py
+          --member "$AB_MEMBER"
+          --target-repository "$OPENVTC_REPOSITORY"
+          --target-revision "$OPENVTC_REVISION"
+          --output-dir "${{ runner.temp }}/current-openvtc-ab"
+          --check-contract
       - name: Install native build dependencies
         run: |
           sudo apt-get update
@@ -81,17 +91,14 @@ jobs:
               raise SystemExit(f'expected historical adapter pin not found: {path}')
             path.write_text(text.replace(old,new))
           PY
-      - name: Validate characterized member admission
-        run: >-
-          python scripts/run_current_openvtc_ab_member.py
-          --member "${{ inputs.member }}"
-          --output-dir "${{ runner.temp }}/current-openvtc-ab"
-          --check-contract
       - name: Execute characterized A/B evidence member
         run: >-
           python scripts/run_current_openvtc_ab_member.py
-          --member "${{ inputs.member }}"
+          --member "$AB_MEMBER"
+          --target-repository "$OPENVTC_REPOSITORY"
+          --target-revision "$OPENVTC_REVISION"
           --output-dir "${{ runner.temp }}/current-openvtc-ab"
+          --checkout "$OPENVTC_CHECKOUT"
       - name: Verify producer left upstream checkout clean
         shell: bash
         run: test -z "$(git -C "$OPENVTC_CHECKOUT" status --porcelain)"

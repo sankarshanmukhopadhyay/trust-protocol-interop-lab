@@ -8,6 +8,9 @@ workflow consolidation cannot silently drop DPIP/RAHP semantics.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -98,9 +101,13 @@ def run_checked(command: list[str]) -> None:
         raise RuntimeError(f"command failed ({completed.returncode}): {' '.join(command)}")
 
 
-def execute(member_name: str, output_dir: Path) -> tuple[Path, Path]:
+def validate_admission(member_name: str, repository: str, revision: str):
     shared, member = member_contract(member_name)
     expected_repository, expected_revision = target_contract(shared, member)
+    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("target revision must be immutable lowercase 40-hex")
+    if (repository, revision) != (expected_repository, expected_revision):
+        raise ValueError("requested target differs from member characterization; recharacterization required")
     manifest = ROOT / member["manifest"]
     manifest_doc = load_yaml(manifest)
     implementation = manifest_doc.get("implementation") or {}
@@ -113,7 +120,51 @@ def execute(member_name: str, output_dir: Path) -> tuple[Path, Path]:
         raise ValueError("manifest experiment kind differs from member characterization")
     if experiment.get("expected_join") != member["expected_join"]:
         raise ValueError("manifest expected_join differs from member characterization")
+    return shared, member, manifest
 
+
+def verify_checkout(checkout: Path, repository: str, revision: str) -> str:
+    def git(*args):
+        return subprocess.check_output(["git", "-C", str(checkout), *args], text=True).strip()
+    if git("rev-parse", "HEAD") != revision:
+        raise ValueError("actual checkout HEAD differs from characterized target")
+    remote = git("remote", "get-url", "origin").removesuffix(".git")
+    if remote not in {"https://github.com/" + repository, "git@github.com:" + repository}:
+        raise ValueError("checkout origin differs from characterized repository")
+    if git("status", "--porcelain", "--untracked-files=all"):
+        raise ValueError("target checkout is not clean")
+    return hashlib.sha256((checkout / "Cargo.lock").read_bytes()).hexdigest()
+
+
+def validate_export(capture: dict[str, Any], bundle: dict[str, Any]) -> None:
+    bindings = bundle.get("provided_evidence")
+    if not isinstance(bindings, list) or not bindings:
+        raise ValueError("export has no evidence bindings")
+    expected_pin = [{"repository": capture["provenance"]["implementation_repository"],
+                     "revision": capture["provenance"]["implementation_revision"]}]
+    if bundle.get("experiment") != capture.get("experiment"):
+        raise ValueError("export experiment differs from capture")
+    seen = set()
+    for binding in bindings:
+        rid = binding.get("requirement_id")
+        if rid in seen or rid not in capture["requirements"]:
+            raise ValueError("export requirement duplicated or not captured")
+        seen.add(rid)
+        if binding.get("source_pins") != expected_pin or binding.get("provenance") != capture["provenance"]:
+            raise ValueError("export target/provenance differs from capture")
+        if binding.get("surfaces") != capture["requirements"][rid]["surfaces"]:
+            raise ValueError("export surfaces differ from capture")
+        if binding.get("evidence_class") != capture["evidence_class"] or binding.get("experiment") != capture["experiment"]:
+            raise ValueError("export claim differs from capture")
+    if seen != set(capture["requirements"]):
+        raise ValueError("export omits captured requirements")
+
+
+def execute(member_name: str, output_dir: Path, repository: str, revision: str, checkout: Path) -> tuple[Path, Path]:
+    shared, member, manifest = validate_admission(member_name, repository, revision)
+    lock_before = verify_checkout(checkout, repository, revision)
+    if output_dir.exists() and any(output_dir.iterdir()):
+        raise ValueError("output directory must be empty; stale evidence cannot satisfy a new run")
     output_dir.mkdir(parents=True, exist_ok=True)
     artifact_names = member.get("expected_artifacts") or []
     if len(artifact_names) != 2:
@@ -122,11 +173,16 @@ def execute(member_name: str, output_dir: Path) -> tuple[Path, Path]:
     export_path = output_dir / artifact_names[1]
 
     run_checked([sys.executable, str(CAPTURE.relative_to(ROOT)), str(manifest.relative_to(ROOT)), "--output", str(capture_path)])
+    if verify_checkout(checkout, repository, revision) != lock_before:
+        raise ValueError("target lock changed during capture")
     capture = load_yaml(capture_path)
     validate_capture(shared, member, capture)
     run_checked([sys.executable, str(EXPORT.relative_to(ROOT)), str(capture_path), "--output", str(export_path)])
     if not export_path.is_file() or not export_path.stat().st_size:
         raise RuntimeError("DPIP compatibility export was not produced")
+    validate_export(capture, json.loads(export_path.read_text()))
+    if verify_checkout(checkout, repository, revision) != lock_before:
+        raise ValueError("target lock changed during export")
     return capture_path, export_path
 
 
@@ -134,21 +190,22 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--member", required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--target-repository", required=True)
+    parser.add_argument("--target-revision", required=True)
+    parser.add_argument("--checkout", type=Path)
     parser.add_argument("--check-contract", action="store_true", help="validate member support without executing target commands")
     args = parser.parse_args()
     try:
-        shared, member = member_contract(args.member)
-        expected_repository, expected_revision = target_contract(shared, member)
+        validate_admission(args.member, args.target_repository, args.target_revision)
         if args.check_contract:
-            manifest = load_yaml(ROOT / member["manifest"])
-            assert manifest["implementation"]["repository"] == expected_repository
-            assert manifest["implementation"]["revision"] == expected_revision
-            print(f"PASS characterized reusable member {args.member}: {expected_repository}@{expected_revision}")
+            print(f"PASS characterized reusable member {args.member}: {args.target_repository}@{args.target_revision}")
             return 0
-        capture, export = execute(args.member, args.output_dir)
+        if args.checkout is None:
+            raise ValueError("--checkout is required for execution")
+        capture, export = execute(args.member, args.output_dir, args.target_repository, args.target_revision, args.checkout)
         print(f"PASS {args.member}: {capture} {export}")
         return 0
-    except (AssertionError, KeyError, ValueError, RuntimeError) as exc:
+    except (OSError, subprocess.SubprocessError, KeyError, ValueError, RuntimeError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
 

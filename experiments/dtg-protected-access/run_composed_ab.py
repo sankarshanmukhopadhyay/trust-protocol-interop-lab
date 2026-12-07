@@ -68,7 +68,7 @@ def assert_all_executed(capture: dict, rid: str) -> None:
 
 def main() -> int:
     p = argparse.ArgumentParser(); p.add_argument("--output-dir", type=Path); p.add_argument("--revision", default=os.environ.get("GITHUB_SHA")); args = p.parse_args()
-    revision = args.revision or "a" * 40
+    revision = args.revision or subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     if len(revision) != 40: raise SystemExit("--revision must be a 40-character commit SHA")
     output = args.output_dir or Path(tempfile.mkdtemp(prefix="composed-ab-"))
 

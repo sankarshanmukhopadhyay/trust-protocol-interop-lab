@@ -84,6 +84,7 @@ def observe(checkout: Path, context: str) -> dict[str, object]:
         completed = run(
             "cargo",
             "test",
+            "--locked",
             "-p",
             "vtc-service",
             "--test",

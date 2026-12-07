@@ -1,4 +1,9 @@
 import importlib.util
+import copy
+import json
+import subprocess
+import sys
+from unittest.mock import patch
 from pathlib import Path
 import tempfile
 import unittest
@@ -42,8 +47,8 @@ def capture_for(member_name):
         requirements[requirement_id] = {"surfaces": surfaces}
     return {
         "provenance": {
-            "implementation_repository": shared["implementation_repository"],
-            "implementation_revision": shared["implementation_revision"],
+            "implementation_repository": MOD.target_contract(shared, member)[0],
+            "implementation_revision": MOD.target_contract(shared, member)[1],
         },
         "experiment": {"observed_join": member["observed_join"]},
         "requirements": requirements,
@@ -98,6 +103,78 @@ class ReusableOpenVTCABRunnerTests(unittest.TestCase):
         doc["requirements"]["ER-STATUS-AB"]["surfaces"]["status_handle"]["correlator_origin"] = "none"
         with self.assertRaisesRegex(ValueError, "correlator_origin"):
             MOD.validate_capture(shared, contract, doc)
+
+    def test_canonical_cli_rejects_uncharacterized_revision_and_mutable_ref(self):
+        for member in ("track-b-task", "track-b-status"):
+            for revision in ("76eae3f8093cc09fc6d47428833a158e326a981f", "a" * 40, "main"):
+                with self.subTest(member=member, revision=revision), tempfile.TemporaryDirectory() as tmp:
+                    out = Path(tmp) / "out"
+                    r = subprocess.run([sys.executable, str(SPEC.origin), "--member", member,
+                        "--target-repository", "OpenVTC/verifiable-trust-infrastructure",
+                        "--target-revision", revision, "--output-dir", str(out), "--check-contract"], capture_output=True)
+                    self.assertEqual(2, r.returncode)
+                    self.assertFalse(out.exists())
+
+    def test_matching_cli_contract_is_admitted_without_runtime_claim(self):
+        for name in ("track-a", "track-b-task", "track-b-status", "vetted-admission"):
+            shared, member = MOD.member_contract(name)
+            repository, revision = MOD.target_contract(shared, member)
+            r = subprocess.run([sys.executable, str(SPEC.origin), "--member", name,
+                "--target-repository", repository, "--target-revision", revision,
+                "--output-dir", "/unused", "--check-contract"], capture_output=True)
+            self.assertEqual(0, r.returncode, r.stderr.decode())
+
+    def test_checkout_identity_origin_and_cleanliness_are_observed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def git(*args):
+                return subprocess.check_output(["git", "-C", tmp, *args], text=True).strip()
+            git("init", "-q")
+            (root / "Cargo.lock").write_text("locked")
+            git("add", ".")
+            git("-c", "user.name=Control", "-c", "user.email=control@example.invalid", "commit", "-qm", "control")
+            git("remote", "add", "origin", "https://github.com/example/target.git")
+            head = git("rev-parse", "HEAD")
+            self.assertEqual(64, len(MOD.verify_checkout(root, "example/target", head)))
+            for repository, revision in (("example/wrong", head), ("example/target", "a" * 40)):
+                with self.assertRaises(ValueError):
+                    MOD.verify_checkout(root, repository, revision)
+            (root / "untracked").write_text("unexpected")
+            with self.assertRaisesRegex(ValueError, "not clean"):
+                MOD.verify_checkout(root, "example/target", head)
+
+    def test_actual_capture_to_export_path_preserves_identity_and_rejects_tampering(self):
+        # Real generic CLI and exporter; synthetic contexts, never target-native evidence.
+        with tempfile.TemporaryDirectory() as tmp:
+            cap, out = Path(tmp) / "capture.yaml", Path(tmp) / "export.json"
+            subprocess.run([sys.executable, str(MOD.CAPTURE), str(ROOT / "cases/dtg-protected-access/runtime-ab-harness.selftest.yaml"), "--output", str(cap)], check=True, capture_output=True)
+            subprocess.run([sys.executable, str(MOD.EXPORT), str(cap), "--output", str(out)], check=True, capture_output=True)
+            capture = MOD.load_yaml(cap)
+            bundle = json.loads(out.read_text())
+            MOD.validate_export(capture, bundle)
+            for mutation in ("revision", "missing", "duplicate", "surfaces", "experiment"):
+                broken = copy.deepcopy(bundle)
+                if mutation == "revision":
+                    broken["provided_evidence"][0]["source_pins"][0]["revision"] = "b" * 40
+                elif mutation == "missing":
+                    broken["provided_evidence"].pop()
+                elif mutation == "duplicate":
+                    broken["provided_evidence"].append(copy.deepcopy(broken["provided_evidence"][0]))
+                elif mutation == "surfaces":
+                    broken["provided_evidence"][0]["surfaces"] = {}
+                else:
+                    broken["experiment"]["observed_join"] = "counterfeit"
+                with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                    MOD.validate_export(capture, broken)
+
+    def test_runtime_context_identity_cannot_be_relabelled_by_manifest(self):
+        spec = importlib.util.spec_from_file_location("capture_identity", MOD.CAPTURE)
+        capture = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(capture)
+        manifest = MOD.load_yaml(ROOT / "cases/dtg-protected-access/current-openvtc-track-b-task-ab.yaml")
+        fake = {"observations": {}, "implementation_repository": "example/wrong", "implementation_revision": "a" * 40}
+        with patch.object(capture, "run_context", return_value=fake), self.assertRaisesRegex(ValueError, "identity differs"):
+            capture.build_capture(manifest)
 
 
 if __name__ == "__main__":

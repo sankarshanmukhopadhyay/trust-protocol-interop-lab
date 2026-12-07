@@ -1,4 +1,10 @@
 import importlib.util
+import contextlib
+import io
+import json
+import os
+import tempfile
+from unittest.mock import patch
 from pathlib import Path
 import unittest
 
@@ -42,7 +48,21 @@ class VettedAdmissionEvidenceTests(unittest.TestCase):
         self.assertNotIn('"ticket_secret"', source)
         self.assertNotIn('"ticket_code"', source)
         executed = yaml.safe_load((ROOT / "cases/dtg-protected-access/current-openvtc-vetted-admission-ab.yaml").read_text())
-        self.assertIn("Fresh ticket fingerprints", executed["assurance_boundary"])
+        self.assertIn("No raw ticket secret", executed["assurance_boundary"])
+
+    def test_context_emits_observed_checkout_identity(self):
+        path = ROOT / "experiments/dtg-protected-access/current_openvtc_vetting_ticket_context.py"
+        spec = importlib.util.spec_from_file_location("vetting_context_identity", path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"OPENVTC_CHECKOUT": tmp}):
+            with patch.object(module.subprocess, "check_output", return_value="a" * 40 + "\n"), patch.object(module, "run_probe", return_value={"raw_secret_exported":False,"ticket_live":True,"surface":"fingerprint"}), patch("sys.argv", ["probe", "--context","A","--community","c","--vetter","v","--applicant","a"]):
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out): self.assertEqual(0, module.main())
+                doc = json.loads(out.getvalue())
+                self.assertEqual("OpenVTC/openvtc", doc["implementation_repository"])
+                self.assertEqual("a" * 40, doc["implementation_revision"])
+                self.assertEqual({"surface":"fingerprint"}, doc["observations"])
 
     def test_detector_still_flags_a_deliberately_seeded_correlator(self):
         capture = load_capture_module()

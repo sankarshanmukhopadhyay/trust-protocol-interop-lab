@@ -55,6 +55,7 @@ members:
       terminal_inference_forbidden: true
     claim_boundary_contains: [deployment-wide unlinkability, terminal assurance PASS]
   track-b-status:
+    implementation_revision: 3551ceda3431707b2364eae6d30d50d94cec29dc
     workflow: .github/workflows/current-openvtc-track-b-status-evidence.yml
     manifest: cases/dtg-protected-access/current-openvtc-track-b-status-ab.yaml
     experiment_kind: positive-control
@@ -71,6 +72,7 @@ members:
       ER-TASK-AB: {'*': {classification: not-evidenced}}
     claim_boundary_contains: [not a privacy defect]
   track-b-task:
+    implementation_revision: 3551ceda3431707b2364eae6d30d50d94cec29dc
     workflow: .github/workflows/current-openvtc-track-b-task-evidence.yml
     manifest: cases/dtg-protected-access/current-openvtc-track-b-task-ab.yaml
     experiment_kind: unlinkability-pressure-case

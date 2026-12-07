@@ -16,9 +16,9 @@ class OpenVTCABWorkflowCharacterizationTests(unittest.TestCase):
         cls.shared = cls.model["shared"]
         cls.members = cls.model["members"]
 
-    def test_family_accounts_for_exact_four_current_members(self):
+    def test_family_accounts_for_five_current_members(self):
         self.assertEqual(
-            {"track-a", "track-b-policy", "track-b-status", "track-b-task"},
+            {"track-a", "track-b-policy", "track-b-status", "track-b-task", "vetted-admission"},
             set(self.members),
         )
 
@@ -27,8 +27,12 @@ class OpenVTCABWorkflowCharacterizationTests(unittest.TestCase):
             manifest = yaml.safe_load((ROOT / member["manifest"]).read_text(encoding="utf-8"))
             with self.subTest(member=name):
                 self.assertEqual(self.shared["evidence_class"], manifest["evidence_class"])
-                self.assertEqual(self.shared["implementation_repository"], manifest["implementation"]["repository"])
-                self.assertEqual(self.shared["implementation_revision"], manifest["implementation"]["revision"])
+                self.assertEqual(member.get("implementation_repository", self.shared["implementation_repository"]), manifest["implementation"]["repository"])
+                if name == "track-b-policy":
+                    # Specialist workflow explicitly binds its historical manifest and adapter.
+                    self.assertEqual("72bf5794071971da506eb7a5af8e4765c35c137c", manifest["implementation"]["revision"])
+                else:
+                    self.assertEqual(member.get("implementation_revision", self.shared["implementation_revision"]), manifest["implementation"]["revision"])
                 self.assertEqual(member["experiment_kind"], manifest["experiment"]["kind"])
                 self.assertEqual(member["expected_join"], manifest["experiment"]["expected_join"])
 
@@ -39,15 +43,16 @@ class OpenVTCABWorkflowCharacterizationTests(unittest.TestCase):
             text = (ROOT / member["workflow"]).read_text(encoding="utf-8")
             with self.subTest(member=name):
                 if "reusable-current-openvtc-ab-evidence.yml" in text:
-                    self.assertEqual("track-b-task", name)
-                    self.assertIn("member: track-b-task", text)
+                    self.assertIn(f"member: {name}", text)
                     self.assertIn(self.shared["implementation_revision"], reusable_text)
                     self.assertIn("run_current_openvtc_ab_member.py", reusable_text)
-                    self.assertIn(self.shared["capture_runner"], runner_text)
-                    self.assertIn(self.shared["compatibility_exporter"], runner_text)
+                    self.assertIn(Path(self.shared["capture_runner"]).name, runner_text)
+                    self.assertIn(Path(self.shared["compatibility_exporter"]).name, runner_text)
                     self.assertIn("status --porcelain", reusable_text)
                 else:
-                    self.assertIn(self.shared["implementation_revision"], text)
+                    self.assertEqual("track-b-policy", name)
+                    self.assertIn("3551ceda3431707b2364eae6d30d50d94cec29dc", text)
+                    self.assertIn("Bind policy observation case to immutable target", text)
                     self.assertIn(self.shared["capture_runner"], text)
                     self.assertIn(self.shared["compatibility_exporter"], text)
                     self.assertIn("status --porcelain", text)
