@@ -9,6 +9,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+from pathlib import Path
+import subprocess
 
 SURFACES = [
     "relationship_did", "edge_identifier", "equivalent_relationship_binder",
@@ -69,6 +71,8 @@ def build(context: str, mode: str, seeded: str | None) -> dict:
     }
     return {
         "run_id": f"composed-{mode}-{ctx}",
+        "implementation_repository": "sankarshanmukhopadhyay/trust-protocol-interop-lab",
+        "implementation_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=Path(__file__).resolve().parents[2], text=True).strip(),
         "producer_component": "trust-protocol-interop-lab/composed-unlinkability-v1",
         "executed_surfaces": SURFACES,
         "observations": observations,

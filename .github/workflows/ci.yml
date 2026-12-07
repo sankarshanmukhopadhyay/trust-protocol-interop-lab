@@ -29,6 +29,7 @@ jobs:
       - name: Test A/B target attribution and member contracts
         run: |
           python -m unittest tests.test_run_current_openvtc_ab_member tests.test_openvtc_ab_workflow_characterization tests.test_vetted_admission_evidence -v
+          python experiments/dtg-protected-access/run_composed_ab.py
 
       - name: Validate catalog
         run: python scripts/validate_catalog.py
