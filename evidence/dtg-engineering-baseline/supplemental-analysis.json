@@ -1,0 +1,208 @@
+{
+  "observed_on": "2026-12-07",
+  "scope": "dependency inventory signals, not confirmed target/deployment vulnerabilities",
+  "tools": {
+    "cargo-audit": "0.23.0",
+    "cargo-deny": "0.20.0",
+    "rust": "1.95.0"
+  },
+  "commands": [
+    {
+      "target": "credentials",
+      "command": "cargo audit --file dtg-credentials/Cargo.lock --json",
+      "exit": 1,
+      "database": {
+        "advisory-count": 1617,
+        "last-commit": "7720381ba9643c278c87f0a39c94c5e129d1522d",
+        "last-updated": "2026-12-05T00:15:37+01:00"
+      },
+      "raw_sha256": "87afef23b46ffb9d30f12d623b5a6d620a851c84e8cc7c26b9533f2cbe034ed9",
+      "vulnerability_signals": 1,
+      "warning_signals": {
+        "unmaintained": 1,
+        "yanked": 1
+      },
+      "disposition": "Full lockfile signal inventory. Includes unactivated/platform/dev dependencies; counts do not establish exploited or applicable runtime flaws. Retain applicability review under WP03; no assurance PASS."
+    },
+    {
+      "target": "vti",
+      "command": "cargo audit --file vti/Cargo.lock --json",
+      "exit": 1,
+      "database": {
+        "advisory-count": 1617,
+        "last-commit": "7720381ba9643c278c87f0a39c94c5e129d1522d",
+        "last-updated": "2026-12-05T00:15:37+01:00"
+      },
+      "raw_sha256": "b9969ca93ef9cde2dce020ab36cc9258320abbf95cc6522d453a942e163fc472",
+      "vulnerability_signals": 19,
+      "warning_signals": {
+        "unmaintained": 6,
+        "unsound": 10,
+        "yanked": 1
+      },
+      "disposition": "Full lockfile signal inventory. Includes unactivated/platform/dev dependencies; counts do not establish exploited or applicable runtime flaws. Retain applicability review under WP03; no assurance PASS."
+    },
+    {
+      "target": "vti",
+      "command": "cargo deny --manifest-path vti/Cargo.toml --format json --locked check advisories bans sources licenses",
+      "exit": 1,
+      "policy_repository": "OpenVTC/verifiable-trust-infrastructure",
+      "policy_revision": "2316fbd2f64a5e33f7fff06df7efec2aec4f269c",
+      "policy": "deny.toml",
+      "policy_sha256": "5d49e077154a1dde1d9476ca926fb008d2638c5c7f7d184cd5f0b9bc06ffe85c",
+      "raw_sha256": "6a4f4b00bf173845dd702d29c82c65d91f7765b3743eebffd59fe5868d6a72b6",
+      "checks": {
+        "advisories": {
+          "errors": 3,
+          "helps": 0,
+          "notes": 28,
+          "warnings": 1
+        },
+        "bans": {
+          "errors": 0,
+          "helps": 0,
+          "notes": 124,
+          "warnings": 1
+        },
+        "licenses": {
+          "errors": 0,
+          "helps": 1051,
+          "notes": 0,
+          "warnings": 0
+        },
+        "sources": {
+          "errors": 0,
+          "helps": 0,
+          "notes": 0,
+          "warnings": 0
+        }
+      },
+      "disposition": "Licenses, sources and bans have no error under the upstream all-features policy. Advisories fail with three unignored package/version signals. Upstream documented ignores were reused, not invented or weakened. Broader graph than the selected VTA rest execution."
+    }
+  ],
+  "owner": "sankarshanmukhopadhyay",
+  "upstream_changes": "not authorized or performed",
+  "configuration_observation": {
+    "records": [
+      {
+        "target": "dtg-credentials",
+        "record": "dtg-credentials/target/debug/build/curve25519-dalek-e855787598f7e335/output",
+        "sha256": "ef9fb66876b52491743ef27a318162c75dc2404c157d901ac79b2719206472c9",
+        "backend_cfg": [
+          "cargo:rustc-cfg=curve25519_dalek_backend=\"simd\""
+        ]
+      },
+      {
+        "target": "dtg-credentials",
+        "record": "dtg-credentials/target/debug/build/curve25519-dalek-fd85071074e9d7f3/output",
+        "sha256": "ef9fb66876b52491743ef27a318162c75dc2404c157d901ac79b2719206472c9",
+        "backend_cfg": [
+          "cargo:rustc-cfg=curve25519_dalek_backend=\"simd\""
+        ]
+      },
+      {
+        "target": "vti",
+        "record": "vti/target/debug/build/curve25519-dalek-6c1ac77303505f6e/output",
+        "sha256": "ef9fb66876b52491743ef27a318162c75dc2404c157d901ac79b2719206472c9",
+        "backend_cfg": [
+          "cargo:rustc-cfg=curve25519_dalek_backend=\"simd\""
+        ]
+      }
+    ],
+    "judgment": "Observed local build-script outputs select simd, whereas the arithmetic advisory signal is backend-dependent. This narrows local applicability; it does not clear other builds, other backends or deployment risk. Remaining optional TLS configuration signal requires the corresponding enabled path. No blanket exemption or dependency update is applied."
+  },
+  "limited_secret_pattern_scan": {
+    "patterns": [
+      "private-key PEM headers",
+      "AWS access-key identifier shape",
+      "classic GitHub token shape"
+    ],
+    "hits": [
+      {
+        "target": "vti",
+        "path": "cnm-cli/src/storage.rs",
+        "line": 377,
+        "category": "private-key-format-marker",
+        "raw_value_exported": false
+      },
+      {
+        "target": "vti",
+        "path": "vta-external/src/s3_presign.rs",
+        "line": 983,
+        "category": "documented-example-access-key",
+        "raw_value_exported": false
+      },
+      {
+        "target": "vti",
+        "path": "vta-external/src/s3_presign.rs",
+        "line": 1001,
+        "category": "documented-example-access-key",
+        "raw_value_exported": false
+      },
+      {
+        "target": "vti",
+        "path": "vtc-service/admin-ui/openapi.json",
+        "line": 35811,
+        "category": "private-key-format-marker",
+        "raw_value_exported": false
+      },
+      {
+        "target": "vti",
+        "path": "vtc-service/admin-ui/src/lib/sealed-transfer.test.ts",
+        "line": 41,
+        "category": "private-key-format-marker",
+        "raw_value_exported": false
+      },
+      {
+        "target": "vti",
+        "path": "vtc-service/admin-ui/src/lib/sealed-transfer.vectors.json",
+        "line": 33,
+        "category": "private-key-format-marker",
+        "raw_value_exported": false
+      },
+      {
+        "target": "vti",
+        "path": "vtc-service/admin-ui/src/lib/sealed-transfer.vectors.json",
+        "line": 50,
+        "category": "private-key-format-marker",
+        "raw_value_exported": false
+      },
+      {
+        "target": "vti",
+        "path": "vtc-service/admin-ui/src/plugins/Storage.test.tsx",
+        "line": 627,
+        "category": "private-key-format-marker",
+        "raw_value_exported": false
+      },
+      {
+        "target": "vti",
+        "path": "vtc-service/admin-ui/src/plugins/storage/SetCredential.tsx",
+        "line": 89,
+        "category": "private-key-format-marker",
+        "raw_value_exported": false
+      },
+      {
+        "target": "vti",
+        "path": "vtc-service/src/rooms/storage_credentials.rs",
+        "line": 500,
+        "category": "private-key-format-marker",
+        "raw_value_exported": false
+      },
+      {
+        "target": "vti",
+        "path": "vti-specs-vtc/trust-tasks/vtc/storage/credentials/set/0.3.bundle.json",
+        "line": 1,
+        "category": "private-key-format-marker",
+        "raw_value_exported": false
+      },
+      {
+        "target": "vti",
+        "path": "vti-specs-vtc/trust-tasks/vtc/storage/credentials/set/0.3.bundle.json",
+        "line": 1,
+        "category": "private-key-format-marker",
+        "raw_value_exported": false
+      }
+    ],
+    "disposition": "Inspected matches are documentation/example identifiers, synthetic test vectors or format-validation markers; no production secret established. This limited scan does not establish absence of every secret type or historical secret. Public retained outputs are successful synthetic tests plus one controlled mutation failure, with no production configuration/keys."
+  }
+}

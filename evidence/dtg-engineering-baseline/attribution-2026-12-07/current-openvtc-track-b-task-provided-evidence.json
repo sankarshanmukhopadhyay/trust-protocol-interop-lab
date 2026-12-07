@@ -1,0 +1,842 @@
+{
+  "experiment": {
+    "expected_join": "must-not-emerge",
+    "join_surfaces": [],
+    "kind": "unlinkability-pressure-case",
+    "observed_join": "not-detected"
+  },
+  "human_summary": {
+    "boundary": "Export validity proves package structure and attribution, not privacy PASS or universal unlinkability.",
+    "explanation": "Bindings preserve observer context, execution state, correlator origin and immutable runtime provenance; opted-in captures also preserve the experimental design.",
+    "title": "Protected-access A/B runtime evidence package"
+  },
+  "provided_evidence": [
+    {
+      "evidence_class": "runtime-upstream-observation",
+      "experiment": {
+        "expected_join": "must-not-emerge",
+        "join_surfaces": [],
+        "kind": "unlinkability-pressure-case",
+        "observed_join": "not-detected"
+      },
+      "observation_summary": "A/B capture for ER-REL-DID-AB; execution and correlator attribution are evidence, not a privacy conclusion.",
+      "observer": {
+        "contexts": [
+          {
+            "auth_principal": null,
+            "challenge": "current-openvtc-track-b-task-challenge-a",
+            "id": "A",
+            "purpose": "relationship-publish-evidence-a",
+            "verifier": "current-openvtc-track-b-task-verifier-a"
+          },
+          {
+            "auth_principal": null,
+            "challenge": "current-openvtc-track-b-task-challenge-b",
+            "id": "B",
+            "purpose": "relationship-publish-evidence-b",
+            "verifier": "current-openvtc-track-b-task-verifier-b"
+          }
+        ],
+        "model": "distinct-verifier-contexts"
+      },
+      "provenance": {
+        "context_a_run": "current-openvtc-track-b-task-a-80d0c483-aaf4-477b-8b97-61bd7571fbc7",
+        "context_b_run": "current-openvtc-track-b-task-b-2d6b2e32-b43a-4822-ab0c-d15fb49b9a9c",
+        "implementation_repository": "OpenVTC/verifiable-trust-infrastructure",
+        "implementation_revision": "3551ceda3431707b2364eae6d30d50d94cec29dc",
+        "observed_at": "2026-12-07T04:36:50.986265+00:00",
+        "producer": "trust-protocol-interop-lab",
+        "run_id": "ab-1a0c6e8a-9740-4021-9da8-25ffac1430ca"
+      },
+      "requirement_id": "ER-REL-DID-AB",
+      "schema": "interop-evidence-package/v1",
+      "source_pins": [
+        {
+          "repository": "OpenVTC/verifiable-trust-infrastructure",
+          "revision": "3551ceda3431707b2364eae6d30d50d94cec29dc"
+        }
+      ],
+      "summary": "Observe relationship DIDs, edge identifiers and equivalent relationship binders across A/B.",
+      "surfaces": {
+        "edge_identifier": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "equivalent_relationship_binder": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "relationship_did": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        }
+      },
+      "title": "Cross-context relationship identifier observations"
+    },
+    {
+      "evidence_class": "runtime-upstream-observation",
+      "experiment": {
+        "expected_join": "must-not-emerge",
+        "join_surfaces": [],
+        "kind": "unlinkability-pressure-case",
+        "observed_join": "not-detected"
+      },
+      "observation_summary": "A/B capture for ER-STATUS-AB; execution and correlator attribution are evidence, not a privacy conclusion.",
+      "observer": {
+        "contexts": [
+          {
+            "auth_principal": null,
+            "challenge": "current-openvtc-track-b-task-challenge-a",
+            "id": "A",
+            "purpose": "relationship-publish-evidence-a",
+            "verifier": "current-openvtc-track-b-task-verifier-a"
+          },
+          {
+            "auth_principal": null,
+            "challenge": "current-openvtc-track-b-task-challenge-b",
+            "id": "B",
+            "purpose": "relationship-publish-evidence-b",
+            "verifier": "current-openvtc-track-b-task-verifier-b"
+          }
+        ],
+        "model": "distinct-verifier-contexts"
+      },
+      "provenance": {
+        "context_a_run": "current-openvtc-track-b-task-a-80d0c483-aaf4-477b-8b97-61bd7571fbc7",
+        "context_b_run": "current-openvtc-track-b-task-b-2d6b2e32-b43a-4822-ab0c-d15fb49b9a9c",
+        "implementation_repository": "OpenVTC/verifiable-trust-infrastructure",
+        "implementation_revision": "3551ceda3431707b2364eae6d30d50d94cec29dc",
+        "observed_at": "2026-12-07T04:36:50.986265+00:00",
+        "producer": "trust-protocol-interop-lab",
+        "run_id": "ab-1a0c6e8a-9740-4021-9da8-25ffac1430ca"
+      },
+      "requirement_id": "ER-STATUS-AB",
+      "schema": "interop-evidence-package/v1",
+      "source_pins": [
+        {
+          "repository": "OpenVTC/verifiable-trust-infrastructure",
+          "revision": "3551ceda3431707b2364eae6d30d50d94cec29dc"
+        }
+      ],
+      "summary": "Observe materially executed status-query and policy-discovery surfaces across A/B.",
+      "surfaces": {
+        "policy_discovery_handle": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "policy_endpoint": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "status_endpoint": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "status_handle": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        }
+      },
+      "title": "Cross-context status and policy-discovery observations"
+    },
+    {
+      "evidence_class": "runtime-upstream-observation",
+      "experiment": {
+        "expected_join": "must-not-emerge",
+        "join_surfaces": [],
+        "kind": "unlinkability-pressure-case",
+        "observed_join": "not-detected"
+      },
+      "observation_summary": "A/B capture for ER-TASK-AB; execution and correlator attribution are evidence, not a privacy conclusion.",
+      "observer": {
+        "contexts": [
+          {
+            "auth_principal": null,
+            "challenge": "current-openvtc-track-b-task-challenge-a",
+            "id": "A",
+            "purpose": "relationship-publish-evidence-a",
+            "verifier": "current-openvtc-track-b-task-verifier-a"
+          },
+          {
+            "auth_principal": null,
+            "challenge": "current-openvtc-track-b-task-challenge-b",
+            "id": "B",
+            "purpose": "relationship-publish-evidence-b",
+            "verifier": "current-openvtc-track-b-task-verifier-b"
+          }
+        ],
+        "model": "distinct-verifier-contexts"
+      },
+      "provenance": {
+        "context_a_run": "current-openvtc-track-b-task-a-80d0c483-aaf4-477b-8b97-61bd7571fbc7",
+        "context_b_run": "current-openvtc-track-b-task-b-2d6b2e32-b43a-4822-ab0c-d15fb49b9a9c",
+        "implementation_repository": "OpenVTC/verifiable-trust-infrastructure",
+        "implementation_revision": "3551ceda3431707b2364eae6d30d50d94cec29dc",
+        "observed_at": "2026-12-07T04:36:50.986265+00:00",
+        "producer": "trust-protocol-interop-lab",
+        "run_id": "ab-1a0c6e8a-9740-4021-9da8-25ffac1430ca"
+      },
+      "requirement_id": "ER-TASK-AB",
+      "schema": "interop-evidence-package/v1",
+      "source_pins": [
+        {
+          "repository": "OpenVTC/verifiable-trust-infrastructure",
+          "revision": "3551ceda3431707b2364eae6d30d50d94cec29dc"
+        }
+      ],
+      "summary": "Observe materially executed Trust Task and retained relationship/outcome surfaces across A/B.",
+      "surfaces": {
+        "retained_outcome_evidence": {
+          "classification": "fresh",
+          "context_a": "e89b8843-e31a-4e2e-8216-92020655c4ab",
+          "context_b": "95fedff0-65be-48a1-b4b3-3f716aed16e1",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "executed",
+            "context_b": "executed"
+          },
+          "execution_source": "runtime-read",
+          "observer": "A/B verifier observers",
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "retained_relationship_evidence": {
+          "classification": "fresh",
+          "context_a": "e89b8843-e31a-4e2e-8216-92020655c4ab",
+          "context_b": "95fedff0-65be-48a1-b4b3-3f716aed16e1",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "executed",
+            "context_b": "executed"
+          },
+          "execution_source": "runtime-read",
+          "observer": "A/B verifier observers",
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "task_identifier": {
+          "classification": "fresh",
+          "context_a": "dba43989-ccf0-4cf8-924a-f503de075a32",
+          "context_b": "9a928dfc-76fe-4582-aab0-d77c06178ddf",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "executed",
+            "context_b": "executed"
+          },
+          "execution_source": "runtime-read",
+          "observer": "A/B verifier observers",
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "thread_identifier": {
+          "classification": "fresh",
+          "context_a": "e446be6b-f4bd-4b12-978a-78f90f71c6fb",
+          "context_b": "02270e67-b69f-4500-875c-d213beb54355",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "executed",
+            "context_b": "executed"
+          },
+          "execution_source": "runtime-read",
+          "observer": "A/B verifier observers",
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        }
+      },
+      "title": "Cross-context retained Trust Task evidence observations"
+    },
+    {
+      "evidence_class": "runtime-upstream-observation",
+      "experiment": {
+        "expected_join": "must-not-emerge",
+        "join_surfaces": [],
+        "kind": "unlinkability-pressure-case",
+        "observed_join": "not-detected"
+      },
+      "observation_summary": "A/B capture for ER-VERIFIER-AB; execution and correlator attribution are evidence, not a privacy conclusion.",
+      "observer": {
+        "contexts": [
+          {
+            "auth_principal": null,
+            "challenge": "current-openvtc-track-b-task-challenge-a",
+            "id": "A",
+            "purpose": "relationship-publish-evidence-a",
+            "verifier": "current-openvtc-track-b-task-verifier-a"
+          },
+          {
+            "auth_principal": null,
+            "challenge": "current-openvtc-track-b-task-challenge-b",
+            "id": "B",
+            "purpose": "relationship-publish-evidence-b",
+            "verifier": "current-openvtc-track-b-task-verifier-b"
+          }
+        ],
+        "model": "distinct-verifier-contexts"
+      },
+      "provenance": {
+        "context_a_run": "current-openvtc-track-b-task-a-80d0c483-aaf4-477b-8b97-61bd7571fbc7",
+        "context_b_run": "current-openvtc-track-b-task-b-2d6b2e32-b43a-4822-ab0c-d15fb49b9a9c",
+        "implementation_repository": "OpenVTC/verifiable-trust-infrastructure",
+        "implementation_revision": "3551ceda3431707b2364eae6d30d50d94cec29dc",
+        "observed_at": "2026-12-07T04:36:50.986265+00:00",
+        "producer": "trust-protocol-interop-lab",
+        "run_id": "ab-1a0c6e8a-9740-4021-9da8-25ffac1430ca"
+      },
+      "requirement_id": "ER-VERIFIER-AB",
+      "schema": "interop-evidence-package/v1",
+      "source_pins": [
+        {
+          "repository": "OpenVTC/verifiable-trust-infrastructure",
+          "revision": "3551ceda3431707b2364eae6d30d50d94cec29dc"
+        }
+      ],
+      "summary": "Capture A/B verifier transcripts and join attempts while preserving whether correlation was seeded or discovered.",
+      "surfaces": {
+        "challenge": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "deliberate_join_attempt": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "purpose": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "transaction_context": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "verifier_transcript": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        }
+      },
+      "title": "Verifier transcript and deliberate-correlation observations"
+    },
+    {
+      "evidence_class": "runtime-upstream-observation",
+      "experiment": {
+        "expected_join": "must-not-emerge",
+        "join_surfaces": [],
+        "kind": "unlinkability-pressure-case",
+        "observed_join": "not-detected"
+      },
+      "observation_summary": "A/B capture for ER-CREDENTIAL-ID-AB; execution and correlator attribution are evidence, not a privacy conclusion.",
+      "observer": {
+        "contexts": [
+          {
+            "auth_principal": null,
+            "challenge": "current-openvtc-track-b-task-challenge-a",
+            "id": "A",
+            "purpose": "relationship-publish-evidence-a",
+            "verifier": "current-openvtc-track-b-task-verifier-a"
+          },
+          {
+            "auth_principal": null,
+            "challenge": "current-openvtc-track-b-task-challenge-b",
+            "id": "B",
+            "purpose": "relationship-publish-evidence-b",
+            "verifier": "current-openvtc-track-b-task-verifier-b"
+          }
+        ],
+        "model": "distinct-verifier-contexts"
+      },
+      "provenance": {
+        "context_a_run": "current-openvtc-track-b-task-a-80d0c483-aaf4-477b-8b97-61bd7571fbc7",
+        "context_b_run": "current-openvtc-track-b-task-b-2d6b2e32-b43a-4822-ab0c-d15fb49b9a9c",
+        "implementation_repository": "OpenVTC/verifiable-trust-infrastructure",
+        "implementation_revision": "3551ceda3431707b2364eae6d30d50d94cec29dc",
+        "observed_at": "2026-12-07T04:36:50.986265+00:00",
+        "producer": "trust-protocol-interop-lab",
+        "run_id": "ab-1a0c6e8a-9740-4021-9da8-25ffac1430ca"
+      },
+      "requirement_id": "ER-CREDENTIAL-ID-AB",
+      "schema": "interop-evidence-package/v1",
+      "source_pins": [
+        {
+          "repository": "OpenVTC/verifiable-trust-infrastructure",
+          "revision": "3551ceda3431707b2364eae6d30d50d94cec29dc"
+        }
+      ],
+      "summary": "Observe credential/presentation/request binding and retained evidence identifiers across independent verifier contexts.",
+      "surfaces": {
+        "credential_identifier": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "presentation_identifier": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "proof_or_request_binding": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "retained_evidence_reference": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "status_handle": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "verifier_transcript": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        }
+      },
+      "title": "Cross-context credential identifier observations"
+    },
+    {
+      "evidence_class": "runtime-upstream-observation",
+      "experiment": {
+        "expected_join": "must-not-emerge",
+        "join_surfaces": [],
+        "kind": "unlinkability-pressure-case",
+        "observed_join": "not-detected"
+      },
+      "observation_summary": "A/B capture for ER-VETTING-DISCOVERY-AB; execution and correlator attribution are evidence, not a privacy conclusion.",
+      "observer": {
+        "contexts": [
+          {
+            "auth_principal": null,
+            "challenge": "current-openvtc-track-b-task-challenge-a",
+            "id": "A",
+            "purpose": "relationship-publish-evidence-a",
+            "verifier": "current-openvtc-track-b-task-verifier-a"
+          },
+          {
+            "auth_principal": null,
+            "challenge": "current-openvtc-track-b-task-challenge-b",
+            "id": "B",
+            "purpose": "relationship-publish-evidence-b",
+            "verifier": "current-openvtc-track-b-task-verifier-b"
+          }
+        ],
+        "model": "distinct-verifier-contexts"
+      },
+      "provenance": {
+        "context_a_run": "current-openvtc-track-b-task-a-80d0c483-aaf4-477b-8b97-61bd7571fbc7",
+        "context_b_run": "current-openvtc-track-b-task-b-2d6b2e32-b43a-4822-ab0c-d15fb49b9a9c",
+        "implementation_repository": "OpenVTC/verifiable-trust-infrastructure",
+        "implementation_revision": "3551ceda3431707b2364eae6d30d50d94cec29dc",
+        "observed_at": "2026-12-07T04:36:50.986265+00:00",
+        "producer": "trust-protocol-interop-lab",
+        "run_id": "ab-1a0c6e8a-9740-4021-9da8-25ffac1430ca"
+      },
+      "requirement_id": "ER-VETTING-DISCOVERY-AB",
+      "schema": "interop-evidence-package/v1",
+      "source_pins": [
+        {
+          "repository": "OpenVTC/verifiable-trust-infrastructure",
+          "revision": "3551ceda3431707b2364eae6d30d50d94cec29dc"
+        }
+      ],
+      "summary": "Observe whether pre-admission discovery exposes a stable applicant/persona identifier or request handle across unrelated community contexts.",
+      "surfaces": {
+        "active_persona_identifier": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "discovery_request_envelope": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "discovery_timestamp": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "target_community": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        }
+      },
+      "title": "Pre-admission identity and manifest-discovery observations"
+    },
+    {
+      "evidence_class": "runtime-upstream-observation",
+      "experiment": {
+        "expected_join": "must-not-emerge",
+        "join_surfaces": [],
+        "kind": "unlinkability-pressure-case",
+        "observed_join": "not-detected"
+      },
+      "observation_summary": "A/B capture for ER-VETTER-DIRECTORY-AB; execution and correlator attribution are evidence, not a privacy conclusion.",
+      "observer": {
+        "contexts": [
+          {
+            "auth_principal": null,
+            "challenge": "current-openvtc-track-b-task-challenge-a",
+            "id": "A",
+            "purpose": "relationship-publish-evidence-a",
+            "verifier": "current-openvtc-track-b-task-verifier-a"
+          },
+          {
+            "auth_principal": null,
+            "challenge": "current-openvtc-track-b-task-challenge-b",
+            "id": "B",
+            "purpose": "relationship-publish-evidence-b",
+            "verifier": "current-openvtc-track-b-task-verifier-b"
+          }
+        ],
+        "model": "distinct-verifier-contexts"
+      },
+      "provenance": {
+        "context_a_run": "current-openvtc-track-b-task-a-80d0c483-aaf4-477b-8b97-61bd7571fbc7",
+        "context_b_run": "current-openvtc-track-b-task-b-2d6b2e32-b43a-4822-ab0c-d15fb49b9a9c",
+        "implementation_repository": "OpenVTC/verifiable-trust-infrastructure",
+        "implementation_revision": "3551ceda3431707b2364eae6d30d50d94cec29dc",
+        "observed_at": "2026-12-07T04:36:50.986265+00:00",
+        "producer": "trust-protocol-interop-lab",
+        "run_id": "ab-1a0c6e8a-9740-4021-9da8-25ffac1430ca"
+      },
+      "requirement_id": "ER-VETTER-DIRECTORY-AB",
+      "schema": "interop-evidence-package/v1",
+      "source_pins": [
+        {
+          "repository": "OpenVTC/verifiable-trust-infrastructure",
+          "revision": "3551ceda3431707b2364eae6d30d50d94cec29dc"
+        }
+      ],
+      "summary": "Observe stable vetter or directory/profile handles across unrelated community contexts without retaining unnecessary contact or location values.",
+      "surfaces": {
+        "directory_filters": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "profile_metadata_classes": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "result_context": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "retained_directory_state": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "vetter_identifier": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        }
+      },
+      "title": "Vetter directory/profile cross-context observations"
+    },
+    {
+      "evidence_class": "runtime-upstream-observation",
+      "experiment": {
+        "expected_join": "must-not-emerge",
+        "join_surfaces": [],
+        "kind": "unlinkability-pressure-case",
+        "observed_join": "not-detected"
+      },
+      "observation_summary": "A/B capture for ER-VETTING-TICKET-AB; execution and correlator attribution are evidence, not a privacy conclusion.",
+      "observer": {
+        "contexts": [
+          {
+            "auth_principal": null,
+            "challenge": "current-openvtc-track-b-task-challenge-a",
+            "id": "A",
+            "purpose": "relationship-publish-evidence-a",
+            "verifier": "current-openvtc-track-b-task-verifier-a"
+          },
+          {
+            "auth_principal": null,
+            "challenge": "current-openvtc-track-b-task-challenge-b",
+            "id": "B",
+            "purpose": "relationship-publish-evidence-b",
+            "verifier": "current-openvtc-track-b-task-verifier-b"
+          }
+        ],
+        "model": "distinct-verifier-contexts"
+      },
+      "provenance": {
+        "context_a_run": "current-openvtc-track-b-task-a-80d0c483-aaf4-477b-8b97-61bd7571fbc7",
+        "context_b_run": "current-openvtc-track-b-task-b-2d6b2e32-b43a-4822-ab0c-d15fb49b9a9c",
+        "implementation_repository": "OpenVTC/verifiable-trust-infrastructure",
+        "implementation_revision": "3551ceda3431707b2364eae6d30d50d94cec29dc",
+        "observed_at": "2026-12-07T04:36:50.986265+00:00",
+        "producer": "trust-protocol-interop-lab",
+        "run_id": "ab-1a0c6e8a-9740-4021-9da8-25ffac1430ca"
+      },
+      "requirement_id": "ER-VETTING-TICKET-AB",
+      "schema": "interop-evidence-package/v1",
+      "source_pins": [
+        {
+          "repository": "OpenVTC/verifiable-trust-infrastructure",
+          "revision": "3551ceda3431707b2364eae6d30d50d94cec29dc"
+        }
+      ],
+      "summary": "Observe privacy-safe fingerprints for ticket and QR/link handles, community scope, and retained ticket identity; raw ticket secrets are forbidden.",
+      "surfaces": {
+        "retained_ticket_identifier_fingerprint": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "ticket_community_fingerprint": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "ticket_identifier_fingerprint": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "ticket_uri_fingerprint": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        }
+      },
+      "title": "Vetting ticket observability and reuse observations"
+    },
+    {
+      "evidence_class": "runtime-upstream-observation",
+      "experiment": {
+        "expected_join": "must-not-emerge",
+        "join_surfaces": [],
+        "kind": "unlinkability-pressure-case",
+        "observed_join": "not-detected"
+      },
+      "observation_summary": "A/B capture for ER-VETTING-RETENTION-AB; execution and correlator attribution are evidence, not a privacy conclusion.",
+      "observer": {
+        "contexts": [
+          {
+            "auth_principal": null,
+            "challenge": "current-openvtc-track-b-task-challenge-a",
+            "id": "A",
+            "purpose": "relationship-publish-evidence-a",
+            "verifier": "current-openvtc-track-b-task-verifier-a"
+          },
+          {
+            "auth_principal": null,
+            "challenge": "current-openvtc-track-b-task-challenge-b",
+            "id": "B",
+            "purpose": "relationship-publish-evidence-b",
+            "verifier": "current-openvtc-track-b-task-verifier-b"
+          }
+        ],
+        "model": "distinct-verifier-contexts"
+      },
+      "provenance": {
+        "context_a_run": "current-openvtc-track-b-task-a-80d0c483-aaf4-477b-8b97-61bd7571fbc7",
+        "context_b_run": "current-openvtc-track-b-task-b-2d6b2e32-b43a-4822-ab0c-d15fb49b9a9c",
+        "implementation_repository": "OpenVTC/verifiable-trust-infrastructure",
+        "implementation_revision": "3551ceda3431707b2364eae6d30d50d94cec29dc",
+        "observed_at": "2026-12-07T04:36:50.986265+00:00",
+        "producer": "trust-protocol-interop-lab",
+        "run_id": "ab-1a0c6e8a-9740-4021-9da8-25ffac1430ca"
+      },
+      "requirement_id": "ER-VETTING-RETENTION-AB",
+      "schema": "interop-evidence-package/v1",
+      "source_pins": [
+        {
+          "repository": "OpenVTC/verifiable-trust-infrastructure",
+          "revision": "3551ceda3431707b2364eae6d30d50d94cec29dc"
+        }
+      ],
+      "summary": "Observe stable identifiers in persisted application/profile/response state across unrelated contexts and lifecycle boundaries.",
+      "surfaces": {
+        "application_state": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "last_sent_profile": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "response_or_refusal_state": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "retained_identifier": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        },
+        "retention_boundary": {
+          "classification": "not-evidenced",
+          "correlator_origin": "none",
+          "execution": {
+            "context_a": "not-executed",
+            "context_b": "not-executed"
+          },
+          "producer_component": "OpenVTC/verifiable-trust-infrastructure"
+        }
+      },
+      "title": "Retained vetted-admission state observations"
+    }
+  ],
+  "schema": "interop-evidence-bundle/v1"
+}

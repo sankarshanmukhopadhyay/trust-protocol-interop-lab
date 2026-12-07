@@ -143,6 +143,18 @@ class ReusableOpenVTCABRunnerTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "not clean"):
                 MOD.verify_checkout(root, "example/target", head)
 
+    def test_stale_output_is_refused_before_capture(self):
+        shared, member = MOD.member_contract("track-b-task")
+        repository, revision = MOD.target_contract(shared, member)
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "out"
+            out.mkdir()
+            (out / member["expected_artifacts"][1]).write_text("stale export")
+            with patch.object(MOD, "verify_checkout", return_value="unchanged-lock"), patch.object(MOD, "run_checked") as commands:
+                with self.assertRaisesRegex(ValueError, "stale evidence"):
+                    MOD.execute("track-b-task", out, repository, revision, Path(tmp))
+                commands.assert_not_called()
+
     def test_actual_capture_to_export_path_preserves_identity_and_rejects_tampering(self):
         # Real generic CLI and exporter; synthetic contexts, never target-native evidence.
         with tempfile.TemporaryDirectory() as tmp:
@@ -152,7 +164,7 @@ class ReusableOpenVTCABRunnerTests(unittest.TestCase):
             capture = MOD.load_yaml(cap)
             bundle = json.loads(out.read_text())
             MOD.validate_export(capture, bundle)
-            for mutation in ("revision", "missing", "duplicate", "surfaces", "experiment"):
+            for mutation in ("revision", "missing", "duplicate", "surfaces", "experiment", "observer", "summary", "schema"):
                 broken = copy.deepcopy(bundle)
                 if mutation == "revision":
                     broken["provided_evidence"][0]["source_pins"][0]["revision"] = "b" * 40
@@ -162,6 +174,12 @@ class ReusableOpenVTCABRunnerTests(unittest.TestCase):
                     broken["provided_evidence"].append(copy.deepcopy(broken["provided_evidence"][0]))
                 elif mutation == "surfaces":
                     broken["provided_evidence"][0]["surfaces"] = {}
+                elif mutation == "observer":
+                    broken["provided_evidence"][0]["observer"]["contexts"][0]["id"] = "B"
+                elif mutation == "summary":
+                    broken["provided_evidence"][0]["observation_summary"] = "unsupported conclusion"
+                elif mutation == "schema":
+                    broken["schema"] = "unknown-evidence/v1"
                 else:
                     broken["experiment"]["observed_join"] = "counterfeit"
                 with self.subTest(mutation=mutation), self.assertRaises(ValueError):

@@ -137,6 +137,8 @@ def verify_checkout(checkout: Path, repository: str, revision: str) -> str:
 
 
 def validate_export(capture: dict[str, Any], bundle: dict[str, Any]) -> None:
+    if bundle.get("schema") != "interop-evidence-bundle/v1":
+        raise ValueError("export bundle schema differs from evidence contract")
     bindings = bundle.get("provided_evidence")
     if not isinstance(bindings, list) or not bindings:
         raise ValueError("export has no evidence bindings")
@@ -144,14 +146,26 @@ def validate_export(capture: dict[str, Any], bundle: dict[str, Any]) -> None:
                      "revision": capture["provenance"]["implementation_revision"]}]
     if bundle.get("experiment") != capture.get("experiment"):
         raise ValueError("export experiment differs from capture")
+    descriptors = capture.get("context_descriptors") or {}
+    expected_observer = {"model": "distinct-verifier-contexts", "contexts": [
+        {"id": name, **(descriptors.get(name) or {})} for name in ("A", "B")
+    ]}
     seen = set()
     for binding in bindings:
+        if binding.get("schema") != "interop-evidence-package/v1":
+            raise ValueError("export package schema differs from evidence contract")
+        if binding.get("observer") != expected_observer:
+            raise ValueError("export observer differs from capture contexts")
+        if binding.get("experimental_design") != capture.get("experimental_design"):
+            raise ValueError("export experimental design differs from capture")
         rid = binding.get("requirement_id")
         if rid in seen or rid not in capture["requirements"]:
             raise ValueError("export requirement duplicated or not captured")
         seen.add(rid)
         if binding.get("source_pins") != expected_pin or binding.get("provenance") != capture["provenance"]:
             raise ValueError("export target/provenance differs from capture")
+        if binding.get("observation_summary") != capture["requirements"][rid]["observation_summary"]:
+            raise ValueError("export observation summary differs from capture")
         if binding.get("surfaces") != capture["requirements"][rid]["surfaces"]:
             raise ValueError("export surfaces differ from capture")
         if binding.get("evidence_class") != capture["evidence_class"] or binding.get("experiment") != capture["experiment"]:
