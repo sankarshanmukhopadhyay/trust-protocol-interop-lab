@@ -1,0 +1,358 @@
+evidence_class: runtime-upstream-observation
+experiment:
+  kind: positive-control
+  expected_join: must-detect
+  observed_join: detected
+  join_surfaces:
+  - status_endpoint
+  - status_handle
+provenance:
+  producer: trust-protocol-interop-lab
+  run_id: ab-b6cc79e8-e538-4154-96cd-b84cbb00d5c2
+  observed_at: '2026-12-07T04:36:41.586039+00:00'
+  implementation_repository: OpenVTC/verifiable-trust-infrastructure
+  implementation_revision: 3551ceda3431707b2364eae6d30d50d94cec29dc
+  context_a_run: current-openvtc-track-b-status-a-d273d0e4-a90d-4d85-9c91-1a9ae3d31a56
+  context_b_run: current-openvtc-track-b-status-b-dfbab8b8-7319-44de-9191-f0c94144b86e
+context_descriptors:
+  A:
+    verifier: current-openvtc-track-b-status-verifier-a
+    purpose: observe-shared-status-surface-a
+    challenge: current-openvtc-track-b-status-challenge-a
+    auth_principal: null
+  B:
+    verifier: current-openvtc-track-b-status-verifier-b
+    purpose: observe-shared-status-surface-b
+    challenge: current-openvtc-track-b-status-challenge-b
+    auth_principal: null
+requirements:
+  ER-REL-DID-AB:
+    observation_summary: A/B capture for ER-REL-DID-AB; execution and correlator attribution
+      are evidence, not a privacy conclusion.
+    surfaces:
+      relationship_did:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      edge_identifier:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      equivalent_relationship_binder:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+  ER-STATUS-AB:
+    observation_summary: A/B capture for ER-STATUS-AB; execution and correlator attribution
+      are evidence, not a privacy conclusion.
+    surfaces:
+      status_handle:
+        classification: identical
+        execution:
+          context_a: executed
+          context_b: executed
+        correlator_origin: target-derived
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+        context_a: revocation
+        context_b: revocation
+        execution_source: runtime-read
+        observer: A/B verifier observers
+      status_endpoint:
+        classification: identical
+        execution:
+          context_a: executed
+          context_b: executed
+        correlator_origin: target-derived
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+        context_a: https://vtc.example.com/v1/status-lists/revocation
+        context_b: https://vtc.example.com/v1/status-lists/revocation
+        execution_source: runtime-read
+        observer: A/B verifier observers
+      policy_discovery_handle:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      policy_endpoint:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+  ER-TASK-AB:
+    observation_summary: A/B capture for ER-TASK-AB; execution and correlator attribution
+      are evidence, not a privacy conclusion.
+    surfaces:
+      task_identifier:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      thread_identifier:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      retained_relationship_evidence:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      retained_outcome_evidence:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+  ER-VERIFIER-AB:
+    observation_summary: A/B capture for ER-VERIFIER-AB; execution and correlator
+      attribution are evidence, not a privacy conclusion.
+    surfaces:
+      verifier_transcript:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      challenge:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      purpose:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      transaction_context:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      deliberate_join_attempt:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+  ER-CREDENTIAL-ID-AB:
+    observation_summary: A/B capture for ER-CREDENTIAL-ID-AB; execution and correlator
+      attribution are evidence, not a privacy conclusion.
+    surfaces:
+      credential_identifier:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      presentation_identifier:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      proof_or_request_binding:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      status_handle:
+        classification: identical
+        execution:
+          context_a: executed
+          context_b: executed
+        correlator_origin: target-derived
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+        context_a: revocation
+        context_b: revocation
+        execution_source: runtime-read
+        observer: A/B verifier observers
+      verifier_transcript:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      retained_evidence_reference:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+  ER-VETTING-DISCOVERY-AB:
+    observation_summary: A/B capture for ER-VETTING-DISCOVERY-AB; execution and correlator
+      attribution are evidence, not a privacy conclusion.
+    surfaces:
+      active_persona_identifier:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      target_community:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      discovery_request_envelope:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      discovery_timestamp:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+  ER-VETTER-DIRECTORY-AB:
+    observation_summary: A/B capture for ER-VETTER-DIRECTORY-AB; execution and correlator
+      attribution are evidence, not a privacy conclusion.
+    surfaces:
+      vetter_identifier:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      directory_filters:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      profile_metadata_classes:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      result_context:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      retained_directory_state:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+  ER-VETTING-TICKET-AB:
+    observation_summary: A/B capture for ER-VETTING-TICKET-AB; execution and correlator
+      attribution are evidence, not a privacy conclusion.
+    surfaces:
+      ticket_identifier_fingerprint:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      ticket_uri_fingerprint:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      ticket_community_fingerprint:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      retained_ticket_identifier_fingerprint:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+  ER-VETTING-RETENTION-AB:
+    observation_summary: A/B capture for ER-VETTING-RETENTION-AB; execution and correlator
+      attribution are evidence, not a privacy conclusion.
+    surfaces:
+      application_state:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      last_sent_profile:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      response_or_refusal_state:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      retained_identifier:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+      retention_boundary:
+        classification: not-evidenced
+        execution:
+          context_a: not-executed
+          context_b: not-executed
+        correlator_origin: none
+        producer_component: OpenVTC/verifiable-trust-infrastructure
+assurance_boundary: This capture records runtime observations and attribution. It
+  does not establish privacy PASS, unlinkability, or target-level fault.

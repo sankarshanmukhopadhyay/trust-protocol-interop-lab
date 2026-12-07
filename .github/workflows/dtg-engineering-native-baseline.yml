@@ -1,0 +1,68 @@
+name: DTG engineering native baseline
+on:
+  pull_request:
+    paths:
+      - 'experiments/dtg-engineering-baseline/**'
+      - 'experiments/dtg-engineering-inventory/collect.py'
+      - 'experiments/dtg-engineering-inventory/locks/**'
+      - '.github/workflows/dtg-engineering-native-baseline.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: credentials
+            repository: OpenVTC/dtg-credentials
+            revision: cbae70f8b4d3686b982e1358bf5bb389ea08a599
+          - target: vti
+            repository: OpenVTC/verifiable-trust-infrastructure
+            revision: 2316fbd2f64a5e33f7fff06df7efec2aec4f269c
+    env:
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install exact native toolchain and prerequisites
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal --component clippy
+          sudo apt-get update
+          sudo apt-get install -y libdbus-1-dev pkg-config
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ matrix.repository }}
+          ref: ${{ matrix.revision }}
+          path: build/native-target
+          persist-credentials: false
+      - name: Supply retained standalone credential lock
+        if: matrix.target == 'credentials'
+        run: cp experiments/dtg-engineering-inventory/locks/dtg-credentials-cbae70f8.Cargo.lock build/native-target/Cargo.lock
+      - name: Execute bounded locked baseline
+        env:
+          BASELINE_TARGET: ${{ matrix.target }}
+        run: >-
+          python experiments/dtg-engineering-baseline/run.py
+          --target "$BASELINE_TARGET" --checkout build/native-target
+          --build-jobs 1 --command-timeout 2400
+          --output "${{ runner.temp }}/native-baseline"
+      - name: Verify observation integrity
+        if: always()
+        working-directory: ${{ runner.temp }}/native-baseline
+        run: sha256sum --check SHA256SUMS
+      - name: Retain observations including failures
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: dtg-native-${{ matrix.target }}
+          path: ${{ runner.temp }}/native-baseline/
+          if-no-files-found: error
+          retention-days: 30

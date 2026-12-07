@@ -18,6 +18,13 @@ Use this section when the question is **“what does this result prove, and how 
 - [Interoperability readiness](interoperability-readiness.md) — which cases have crossed which evidence gates.
 - [Publication model](publication-model.md) — how local evidence is exposed without overstating authority.
 
+## Engineering assessment
+
+The [DTG/VTI assessment](../analysis/dtg-engineering-assessment.md) separately records
+component-native observations, source/lock identity and unresolved programme gates.
+Its [runner and reproduction guide](../experiments/dtg-engineering-baseline/README.md)
+do not promote component tests to Interoperability Tested case maturity.
+
 ## Reproducing a case
 
 1. Open the case from [Cases & Assessments](assessments.md).

@@ -1,0 +1,663 @@
+{
+  "assessment_date": "2026-12-07",
+  "scope": "Initial bounded WP02 catalogue, not conformance certification",
+  "source_status": "All three specifications are working drafts at frozen pins. Appendix F is informative.",
+  "invariants": [
+    {
+      "id": "ENG-AUTH-001",
+      "title": "entry-derived authorization",
+      "source": {
+        "repository": "trustoverip/dtgwg-vti-spec",
+        "revision": "83e88fcf8760f6bd159bbac09a27b002f5b656c2",
+        "path": "spec/03a-access-control.md",
+        "clauses": [
+          {
+            "clause": "VTI-ACL-001",
+            "modality": "MUST",
+            "text_sha256": "9e4e68e6ebe8338ea6fdd1b0932e36913f5a5f63da5cd0e1a1f4c3427dda0392"
+          }
+        ]
+      },
+      "basis": "normative-working-draft",
+      "admission": "deferred",
+      "planned_wp": "WP07",
+      "owner": "sankarshanmukhopadhyay",
+      "rationale": "No transport credential may replace the governing live entry.",
+      "entry_point": null,
+      "coverage": "not-executed",
+      "reopening_condition": "G1 admits named observable target path and supplies missing controls."
+    },
+    {
+      "id": "ENG-AUTH-002",
+      "title": "delegated authority attenuation",
+      "source": {
+        "repository": "trustoverip/dtgwg-vti-spec",
+        "revision": "83e88fcf8760f6bd159bbac09a27b002f5b656c2",
+        "path": "spec/03a-access-control.md",
+        "clauses": [
+          {
+            "clause": "VTI-ACL-037",
+            "modality": "MUST",
+            "text_sha256": "47f6d19d96815788a188f10e1ff7fa831b384df4cb00e9fad1b3a1bcce267b02"
+          },
+          {
+            "clause": "VTI-ACL-071",
+            "modality": "MUST",
+            "text_sha256": "044e53e2bb515c91edcd06ff8eb579b59e0263687176c908c0d3cfc2283505c7"
+          }
+        ]
+      },
+      "basis": "normative-working-draft",
+      "admission": "deferred",
+      "planned_wp": "WP07",
+      "owner": "sankarshanmukhopadhyay",
+      "rationale": "Check both grant creation and later loss of delegator authority; VDC scope alone is not an ACL grant.",
+      "entry_point": null,
+      "coverage": "not-executed",
+      "reopening_condition": "G1 admits named observable target path and supplies missing controls."
+    },
+    {
+      "id": "ENG-AUTH-003",
+      "title": "delegation attribution",
+      "source": {
+        "repository": "trustoverip/dtgwg-vti-spec",
+        "revision": "83e88fcf8760f6bd159bbac09a27b002f5b656c2",
+        "path": "spec/03a-access-control.md",
+        "clauses": [
+          {
+            "clause": "VTI-ACL-072",
+            "modality": "MUST",
+            "text_sha256": "f4f75a07678313f806a25ea548845489142cf74d343eb8dd51a9bb3a5663c58a"
+          }
+        ]
+      },
+      "basis": "normative-working-draft",
+      "admission": "deferred",
+      "planned_wp": "WP10",
+      "owner": "sankarshanmukhopadhyay",
+      "rationale": "Observe the entry and creator that authorized the action, not merely signer identity.",
+      "entry_point": null,
+      "coverage": "not-executed",
+      "reopening_condition": "G1 admits named observable target path and supplies missing controls."
+    },
+    {
+      "id": "ENG-APV-001",
+      "title": "approval effect binding",
+      "source": {
+        "repository": "trustoverip/dtgwg-vti-spec",
+        "revision": "83e88fcf8760f6bd159bbac09a27b002f5b656c2",
+        "path": "spec/03b-approvals.md",
+        "clauses": [
+          {
+            "clause": "VTI-APV-001",
+            "modality": "MUST",
+            "text_sha256": "5535eaed432782fb491950269ded4468ac9071011b3aaeb9817efc4a5a177ddf"
+          },
+          {
+            "clause": "VTI-APV-013",
+            "modality": "MUST",
+            "text_sha256": "9947c321d8f83a059402f139a8ddaa939636a1dae3216c4b0db4dcceb0be1528"
+          }
+        ]
+      },
+      "basis": "normative-working-draft",
+      "admission": "deferred",
+      "planned_wp": "WP07",
+      "owner": "sankarshanmukhopadhyay",
+      "rationale": "Rule applicability and rendering from approved octets are separate assertions.",
+      "entry_point": null,
+      "coverage": "not-executed",
+      "reopening_condition": "G1 admits named observable target path and supplies missing controls."
+    },
+    {
+      "id": "ENG-APV-002",
+      "title": "unrestricted-scope consent or waiver",
+      "source": {
+        "repository": "trustoverip/dtgwg-vti-spec",
+        "revision": "83e88fcf8760f6bd159bbac09a27b002f5b656c2",
+        "path": "spec/03b-approvals.md",
+        "clauses": [
+          {
+            "clause": "VTI-APV-014",
+            "modality": "SHOULD with MUST-governed exception",
+            "text_sha256": "455540a2b62eb78f4e1a8400b03a219bb67eadcd252b537212d4554122715970"
+          },
+          {
+            "clause": "VTI-APV-022",
+            "modality": "MUST",
+            "text_sha256": "dab0cc377ea4521f030e751c58fc470e8f91af38e822b75863f68bd6915ebc3f"
+          }
+        ]
+      },
+      "basis": "normative-working-draft",
+      "admission": "deferred",
+      "planned_wp": "WP07",
+      "owner": "sankarshanmukhopadhyay",
+      "rationale": "APV-014 is SHOULD, with APV-022 waiver conditions; absence of consent alone is not a defect.",
+      "entry_point": null,
+      "coverage": "not-executed",
+      "reopening_condition": "G1 admits named observable target path and supplies missing controls."
+    },
+    {
+      "id": "ENG-APV-003",
+      "title": "operation-bound reauthentication",
+      "source": {
+        "repository": "trustoverip/dtgwg-vti-spec",
+        "revision": "83e88fcf8760f6bd159bbac09a27b002f5b656c2",
+        "path": "spec/03b-approvals.md",
+        "clauses": [
+          {
+            "clause": "VTI-APV-015",
+            "modality": "MUST",
+            "text_sha256": "6927352f10f82c3b3b74ee7cf4425786089201a200e6bb1bc8c4fd852f52b438"
+          }
+        ]
+      },
+      "basis": "normative-working-draft",
+      "admission": "deferred",
+      "planned_wp": "WP07",
+      "owner": "sankarshanmukhopadhyay",
+      "rationale": "Require own additional factor, exact type/payload, caller, single use and expiry; no session elevation.",
+      "entry_point": null,
+      "coverage": "not-executed",
+      "reopening_condition": "G1 admits named observable target path and supplies missing controls."
+    },
+    {
+      "id": "ENG-AUD-001",
+      "title": "audit tamper evidence",
+      "source": {
+        "repository": "trustoverip/dtgwg-vti-spec",
+        "revision": "83e88fcf8760f6bd159bbac09a27b002f5b656c2",
+        "path": "spec/03c-audit.md",
+        "clauses": [
+          {
+            "clause": "VTI-AUD-004",
+            "modality": "MUST",
+            "text_sha256": "b97e7ed5e77249cf933ef9dcf8dd244f8dee592430a2f0320dfc615afbc47271"
+          }
+        ]
+      },
+      "basis": "normative-working-draft",
+      "admission": "deferred",
+      "planned_wp": "WP09",
+      "owner": "sankarshanmukhopadhyay",
+      "rationale": "Tamper detection must include deletion; a digest of a current file alone is insufficient.",
+      "entry_point": null,
+      "coverage": "not-executed",
+      "reopening_condition": "G1 admits named observable target path and supplies missing controls."
+    },
+    {
+      "id": "ENG-AUD-002",
+      "title": "erasable audit references",
+      "source": {
+        "repository": "trustoverip/dtgwg-vti-spec",
+        "revision": "83e88fcf8760f6bd159bbac09a27b002f5b656c2",
+        "path": "spec/03c-audit.md",
+        "clauses": [
+          {
+            "clause": "VTI-AUD-005",
+            "modality": "MUST",
+            "text_sha256": "06aba38d2e71a58950cd00427627c64b13c295bf972e119d1ab70d904945bd1a"
+          }
+        ]
+      },
+      "basis": "normative-working-draft",
+      "admission": "deferred",
+      "planned_wp": "WP07",
+      "owner": "sankarshanmukhopadhyay",
+      "rationale": "Erasure must preserve verifiable trail integrity; requires domain-specific data judgment.",
+      "entry_point": null,
+      "coverage": "not-executed",
+      "reopening_condition": "G1 admits named observable target path and supplies missing controls."
+    },
+    {
+      "id": "ENG-AUD-003",
+      "title": "audit-read control",
+      "source": {
+        "repository": "trustoverip/dtgwg-vti-spec",
+        "revision": "83e88fcf8760f6bd159bbac09a27b002f5b656c2",
+        "path": "spec/03c-audit.md",
+        "clauses": [
+          {
+            "clause": "VTI-AUD-006",
+            "modality": "MUST",
+            "text_sha256": "e3731802e13bf0bcf9afa312dbcb647a8330411561694a8ae3dc436dd6575f14"
+          }
+        ]
+      },
+      "basis": "normative-working-draft",
+      "admission": "deferred",
+      "planned_wp": "WP07",
+      "owner": "sankarshanmukhopadhyay",
+      "rationale": "Read authorization and recording of that read are both required.",
+      "entry_point": null,
+      "coverage": "not-executed",
+      "reopening_condition": "G1 admits named observable target path and supplies missing controls."
+    },
+    {
+      "id": "ENG-OPS-001",
+      "title": "document acceptance window",
+      "source": {
+        "repository": "trustoverip/dtgwg-vti-spec",
+        "revision": "83e88fcf8760f6bd159bbac09a27b002f5b656c2",
+        "path": "spec/08-operations.md",
+        "clauses": [
+          {
+            "clause": "VTI-OPS-024",
+            "modality": "MUST",
+            "text_sha256": "3e58d1dd5cb564acdb980d7d2d72f3f4e5a4e1651d84e9c8852b27c667ed616c"
+          },
+          {
+            "clause": "VTI-OPS-028",
+            "modality": "MUST",
+            "text_sha256": "a042bde0ccce4bed0629d319fa47bacdacbd544d3e12309f844ab83044669f69"
+          }
+        ]
+      },
+      "basis": "normative-working-draft",
+      "admission": "admitted",
+      "planned_wp": "WP05",
+      "owner": "sankarshanmukhopadhyay",
+      "rationale": "Use stated expiry clamped at thirty days; maximum age applies only without expiry; include declared skew.",
+      "entry_point": {
+        "repository": "OpenVTC/verifiable-trust-infrastructure",
+        "revision": "2316fbd2f64a5e33f7fff06df7efec2aec4f269c",
+        "path": "vta-service/src/trust_tasks/mod.rs",
+        "symbol": "freshness_policy"
+      },
+      "coverage": "native-execution-pending",
+      "reopening_condition": "G1 admits named observable target path and supplies missing controls.",
+      "observer": "target-native test assertions; persistent state where named by test",
+      "preconditions": "Frozen source and exact tracked lock; disposable Linux, no real credentials; VTA rest feature profile.",
+      "test_source": "vta-service/src/trust_tasks/mod.rs::freshness_bounds and record_retention",
+      "oracles": {
+        "positive": "Document inside acceptance interval accepted.",
+        "negative": "Future beyond skew and expiry <= issue refused with appropriate reason.",
+        "boundary": "Explicit expiry beyond max_age remains acceptable until clamped thirty-day horizon plus permitted skew.",
+        "indeterminate": "Untrusted deployment clock is outside this component observer; OPR-041 remains deferred.",
+        "false_success": "Run service policy, not permissive library default; stale refusal must not count as malformed request."
+      }
+    },
+    {
+      "id": "ENG-OPS-002",
+      "title": "cross-binding replay state",
+      "source": {
+        "repository": "trustoverip/dtgwg-vti-spec",
+        "revision": "83e88fcf8760f6bd159bbac09a27b002f5b656c2",
+        "path": "spec/08-operations.md",
+        "clauses": [
+          {
+            "clause": "VTI-OPS-027",
+            "modality": "MUST",
+            "text_sha256": "d5f7b81685e897c9b23911346faf82abf7faf34c00ce2340c05db76781963c44"
+          }
+        ]
+      },
+      "basis": "normative-working-draft",
+      "admission": "deferred",
+      "planned_wp": "WP10",
+      "owner": "sankarshanmukhopadhyay",
+      "rationale": "One dispatch-core test cannot establish shared state across actual exposed bindings.",
+      "entry_point": null,
+      "coverage": "not-executed",
+      "reopening_condition": "G1 admits named observable target path and supplies missing controls."
+    },
+    {
+      "id": "ENG-OPS-003",
+      "title": "durable accepted-ID retention",
+      "source": {
+        "repository": "trustoverip/dtgwg-vti-spec",
+        "revision": "83e88fcf8760f6bd159bbac09a27b002f5b656c2",
+        "path": "spec/08-operations.md",
+        "clauses": [
+          {
+            "clause": "VTI-OPS-029",
+            "modality": "MUST",
+            "text_sha256": "de0b53fbff6595b7c2c38270a83eb6e51c31df22c3778a8ea176d0279c9c5f9e"
+          }
+        ]
+      },
+      "basis": "normative-working-draft",
+      "admission": "deferred",
+      "planned_wp": "WP09",
+      "owner": "sankarshanmukhopadhyay",
+      "rationale": "Check retained accepted IDs after restart until acceptance end plus skew.",
+      "entry_point": null,
+      "coverage": "not-executed",
+      "reopening_condition": "G1 admits named observable target path and supplies missing controls."
+    },
+    {
+      "id": "ENG-OPS-004",
+      "title": "handler-independent enforcement",
+      "source": {
+        "repository": "trustoverip/dtgwg-vti-spec",
+        "revision": "83e88fcf8760f6bd159bbac09a27b002f5b656c2",
+        "path": "spec/08-operations.md",
+        "clauses": [
+          {
+            "clause": "VTI-OPS-051",
+            "modality": "MUST",
+            "text_sha256": "a0786577c289e0536c02aa7852876d6c233e58799cad17b0513a495d011ade68"
+          }
+        ]
+      },
+      "basis": "normative-working-draft",
+      "admission": "deferred",
+      "planned_wp": "WP07",
+      "owner": "sankarshanmukhopadhyay",
+      "rationale": "Inspect governing dispatch enforcement before handler effects; response codes alone are insufficient.",
+      "entry_point": null,
+      "coverage": "not-executed",
+      "reopening_condition": "G1 admits named observable target path and supplies missing controls."
+    },
+    {
+      "id": "ENG-OPS-005",
+      "title": "keyed effect and retention",
+      "source": {
+        "repository": "trustoverip/dtgwg-vti-spec",
+        "revision": "83e88fcf8760f6bd159bbac09a27b002f5b656c2",
+        "path": "spec/08-operations.md",
+        "clauses": [
+          {
+            "clause": "VTI-OPS-061",
+            "modality": "MUST",
+            "text_sha256": "3a3c961ba8101fb2f41dcb4355c15e8ef475bb9007e290e11946fc7ae44d1280"
+          },
+          {
+            "clause": "VTI-OPS-062",
+            "modality": "MUST",
+            "text_sha256": "2fe4c354e736338cafd090f1f0b4b637c3fc141987b3cc5a204f31aa1b1e7e05"
+          },
+          {
+            "clause": "VTI-OPS-065",
+            "modality": "MUST",
+            "text_sha256": "6c3d74c76d92bde7d5ae3961c2978204f6e016f971d5f9a9a89c46accb220eb4"
+          },
+          {
+            "clause": "VTI-OPS-066",
+            "modality": "MUST",
+            "text_sha256": "92d8d1cb841b198ece157a611a7d98b3454e0a5af1ad6dd9395bdaf1e96b51b9"
+          }
+        ]
+      },
+      "basis": "normative-working-draft",
+      "admission": "admitted",
+      "planned_wp": "WP06",
+      "owner": "sankarshanmukhopadhyay",
+      "rationale": "Distinguish document replay from keyed logical operation; record survives restart and extends to latest accepted document.",
+      "entry_point": {
+        "repository": "OpenVTC/verifiable-trust-infrastructure",
+        "revision": "2316fbd2f64a5e33f7fff06df7efec2aec4f269c",
+        "path": "vta-service/src/trust_tasks/idempotency.rs",
+        "symbol": "claim"
+      },
+      "coverage": "native-execution-pending",
+      "reopening_condition": "G1 admits named observable target path and supplies missing controls.",
+      "observer": "target-native test assertions; persistent state where named by test",
+      "preconditions": "Frozen source and exact tracked lock; disposable Linux, no real credentials; VTA rest feature profile.",
+      "test_source": "vta-service/src/trust_tasks/idempotency.rs::tests",
+      "oracles": {
+        "positive": "Completed same-key operation returns retained outcome.",
+        "negative": "Changed payload under same key cannot cause another effect.",
+        "boundary": "Retention follows latest accepted expiry plus skew, not fixed TTL alone.",
+        "indeterminate": "Response-only replay cannot establish duplicate-effect absence after crash; retain that gap.",
+        "false_success": "Assert durable effect count/state across restart in integration tests; green runner with zero tests is not coverage."
+      }
+    },
+    {
+      "id": "ENG-OPS-006",
+      "title": "unknown keyed outcome",
+      "source": {
+        "repository": "trustoverip/dtgwg-vti-spec",
+        "revision": "83e88fcf8760f6bd159bbac09a27b002f5b656c2",
+        "path": "spec/08-operations.md",
+        "clauses": [
+          {
+            "clause": "VTI-OPS-067",
+            "modality": "MUST",
+            "text_sha256": "4b18f70d262001f4431f71846e9b257b5b8cd776415b3dd80e87f6e280f4ef45"
+          }
+        ]
+      },
+      "basis": "normative-working-draft",
+      "admission": "admitted",
+      "planned_wp": "WP09",
+      "owner": "sankarshanmukhopadhyay",
+      "rationale": "An abandoned claim cannot authorize repeating the effect under that key; unknown outcome differs from refusal of request.",
+      "entry_point": {
+        "repository": "OpenVTC/verifiable-trust-infrastructure",
+        "revision": "2316fbd2f64a5e33f7fff06df7efec2aec4f269c",
+        "path": "vta-service/src/trust_tasks/idempotency.rs",
+        "symbol": "claim"
+      },
+      "coverage": "native-execution-pending",
+      "reopening_condition": "G1 admits named observable target path and supplies missing controls.",
+      "observer": "target-native test assertions; persistent state where named by test",
+      "preconditions": "Frozen source and exact tracked lock; disposable Linux, no real credentials; VTA rest feature profile.",
+      "test_source": "vta-service/tests/it/idempotency_trust_task.rs",
+      "oracles": {
+        "positive": "Completed claim remains replayable under original key.",
+        "negative": "Abandoned claim refuses repeating operation under same key.",
+        "boundary": "Exercise interruption before outcome recording across two lifetimes.",
+        "indeterminate": "Read/write failure or missing effect observation cannot establish success.",
+        "false_success": "Deliberately restored old claim-taking behavior must fail the effect-count oracle; no response-only PASS."
+      }
+    },
+    {
+      "id": "ENG-OPR-001",
+      "title": "containment",
+      "source": {
+        "repository": "trustoverip/dtgwg-vti-spec",
+        "revision": "83e88fcf8760f6bd159bbac09a27b002f5b656c2",
+        "path": "spec/15-operational.md",
+        "clauses": [
+          {
+            "clause": "VTI-OPR-020",
+            "modality": "MUST",
+            "text_sha256": "617cb6182f463fb9dc85064256cfd75eacb57892280ef615da62f22ad19f0e96"
+          },
+          {
+            "clause": "VTI-OPR-021",
+            "modality": "MUST",
+            "text_sha256": "7f86d11c83f6d56b806ca8d7296a147c09f08a5ac7585a6be39d98d7250e7a25"
+          },
+          {
+            "clause": "VTI-OPR-022",
+            "modality": "MUST",
+            "text_sha256": "60300c190e9a983b22b16152d3d46a3211e54d8f8227fff3e819508bff621fa6"
+          },
+          {
+            "clause": "VTI-OPR-023",
+            "modality": "MUST",
+            "text_sha256": "1f36bba60c586d1baea760471b4e394b30c25e2263ca2841dc17c7ec31e7fc32"
+          }
+        ]
+      },
+      "basis": "normative-working-draft",
+      "admission": "deferred",
+      "planned_wp": "WP08",
+      "owner": "sankarshanmukhopadhyay",
+      "rationale": "Unconfirmed containment is uncontained; do not require cooperation of the contained component or delete audit history.",
+      "entry_point": null,
+      "coverage": "not-executed",
+      "reopening_condition": "G1 admits named observable target path and supplies missing controls."
+    },
+    {
+      "id": "ENG-OPR-002",
+      "title": "historical authority reconstruction",
+      "source": {
+        "repository": "trustoverip/dtgwg-vti-spec",
+        "revision": "83e88fcf8760f6bd159bbac09a27b002f5b656c2",
+        "path": "spec/15-operational.md",
+        "clauses": [
+          {
+            "clause": "VTI-OPR-032",
+            "modality": "MUST",
+            "text_sha256": "cfadb47d3b932e693cb67846e7eaacd3b86ad16f68f90d58b3bbdcd61c922a5b"
+          }
+        ]
+      },
+      "basis": "normative-working-draft",
+      "admission": "deferred",
+      "planned_wp": "WP10",
+      "owner": "sankarshanmukhopadhyay",
+      "rationale": "A current ACL snapshot does not establish historical effective authority.",
+      "entry_point": null,
+      "coverage": "not-executed",
+      "reopening_condition": "G1 admits named observable target path and supplies missing controls."
+    },
+    {
+      "id": "ENG-OPR-003",
+      "title": "trusted time and freshness",
+      "source": {
+        "repository": "trustoverip/dtgwg-vti-spec",
+        "revision": "83e88fcf8760f6bd159bbac09a27b002f5b656c2",
+        "path": "spec/15-operational.md",
+        "clauses": [
+          {
+            "clause": "VTI-OPR-040",
+            "modality": "MUST",
+            "text_sha256": "715568302ec370bcd7c280c93780e23a3a0ded6a708e9c05651da58c0c5e6214"
+          },
+          {
+            "clause": "VTI-OPR-041",
+            "modality": "MUST",
+            "text_sha256": "305518a095eec105c218b8a10af72b5ee29001c56982ec0ccd9c3a106463a161"
+          }
+        ]
+      },
+      "basis": "normative-working-draft",
+      "admission": "deferred",
+      "planned_wp": "WP08",
+      "owner": "sankarshanmukhopadhyay",
+      "rationale": "Tolerance is deployment-declared; no invented universal revocation or clock threshold.",
+      "entry_point": null,
+      "coverage": "not-executed",
+      "reopening_condition": "G1 admits named observable target path and supplies missing controls."
+    },
+    {
+      "id": "ENG-CRED-001",
+      "title": "VDC chain attenuation",
+      "source": {
+        "repository": "trustoverip/dtgwg-cred-spec",
+        "revision": "634e0b0495abef9ca376901026074e4f20e5636e",
+        "path": "spec/body.md",
+        "section": "Delegation Chains"
+      },
+      "basis": "normative-working-draft",
+      "admission": "admitted",
+      "planned_wp": "WP05",
+      "owner": "sankarshanmukhopadhyay",
+      "rationale": "Independent standalone credential path; not equivalent to VTI registry dependency or deployment enforcement. This admitted claim covers structural chain checks, not every verification obligation in the source section.",
+      "entry_point": {
+        "repository": "OpenVTC/dtg-credentials",
+        "revision": "cbae70f8b4d3686b982e1358bf5bb389ea08a599",
+        "path": "src/delegation.rs",
+        "symbol": "verify_chain"
+      },
+      "observer": "target-native public verifier tests; no live network or deployment",
+      "preconditions": "Retained generated lock; no-default/all-features profiles; synthetic credentials. Grant-chain structural verification assumes separately verified proofs/status and authenticated presenter. Grant acceptance is separate.",
+      "test_source": "tests/delegation_chain.rs",
+      "oracles": {
+        "positive": "Recognized-root valid bounded appointment verifies.",
+        "negative": "Scope widening, wrong root or presenter and expired link rejected.",
+        "boundary": "maxDepth absent/zero prohibits redelegation; expiry and ancestor depth bounds checked.",
+        "indeterminate": "Key-control evidence is supplied to verifier; these tests do not perform an external authentication ceremony or live revocation.",
+        "false_success": "A valid appointment must not be reported as permission for the delegator; live action authority remains separate."
+      },
+      "coverage": "observed: bounded standalone structural verifier tests",
+      "evidence_refs": [
+        "evidence/dtg-engineering-baseline/credentials-2026-12-07/observations.json",
+        "evidence/dtg-engineering-baseline/credentials-2026-12-07/coverage-summary.json"
+      ]
+    },
+    {
+      "id": "ENG-CRED-002",
+      "title": "VAC authority attenuation",
+      "source": {
+        "repository": "trustoverip/dtgwg-cred-spec",
+        "revision": "634e0b0495abef9ca376901026074e4f20e5636e",
+        "path": "spec/body.md",
+        "section": "Attenuation"
+      },
+      "basis": "normative-working-draft",
+      "admission": "admitted",
+      "planned_wp": "WP05",
+      "owner": "sankarshanmukhopadhyay",
+      "rationale": "Independent standalone credential path; not equivalent to VTI registry dependency or deployment enforcement.",
+      "entry_point": {
+        "repository": "OpenVTC/dtg-credentials",
+        "revision": "cbae70f8b4d3686b982e1358bf5bb389ea08a599",
+        "path": "src/authority.rs",
+        "symbol": "verify_chain"
+      },
+      "observer": "target-native public verifier tests; no live network or deployment",
+      "preconditions": "Retained generated lock; no-default/all-features profiles; synthetic credentials. Proof/status verification and key-control ceremony are caller obligations; no complete VAC verification claim.",
+      "test_source": "tests/authority_chain.rs",
+      "oracles": {
+        "positive": "Governing-root chain for correct subject/scope/action verifies.",
+        "negative": "Self-issued root, wrong scope/subject, widened actions and expired links rejected.",
+        "boundary": "Global maximum eight VACs and ancestor maxAttenuation are distinct bounds.",
+        "indeterminate": "Missing status/resolution or authority evidence cannot be promoted to current deployment authority.",
+        "false_success": "Valid signature alone cannot establish governing-root authority; use self-issued-root negative control."
+      },
+      "coverage": "observed: bounded standalone structural verifier tests",
+      "evidence_refs": [
+        "evidence/dtg-engineering-baseline/credentials-2026-12-07/observations.json",
+        "evidence/dtg-engineering-baseline/credentials-2026-12-07/coverage-summary.json"
+      ]
+    },
+    {
+      "id": "ENG-TASK-001",
+      "title": "proof versus transport identity",
+      "source": {
+        "repository": "trustoverip/dtgwg-trust-tasks-spec",
+        "revision": "bdf2cdd9256f9d7b98fe8b40c776124fc27a6084",
+        "path": "spec/body.md",
+        "section": "Consumer Requirements item 7; Proof"
+      },
+      "basis": "normative-working-draft",
+      "admission": "admitted",
+      "planned_wp": "WP07",
+      "owner": "sankarshanmukhopadhyay",
+      "rationale": "Proof is required according to task definition; public proof-optional reads remain a positive compatibility control.",
+      "entry_point": {
+        "repository": "OpenVTC/verifiable-trust-infrastructure",
+        "revision": "2316fbd2f64a5e33f7fff06df7efec2aec4f269c",
+        "path": "vta-service/src/trust_tasks/mod.rs",
+        "symbol": "dispatch_trust_task_core"
+      },
+      "preconditions": "Same VTA rest profile and tracked lock; signed/unsigned synthetic requests.",
+      "test_source": "vta-service/src/trust_tasks/mod.rs; vta-service/src/trust_tasks/received.rs",
+      "observer": "target-native dispatch outcome and handler/effect assertion",
+      "oracles": {
+        "positive": "Issuer-bound valid proof dispatched; optional-proof public read accepted.",
+        "negative": "Invalid proof or missing required proof refused before handler effect.",
+        "boundary": "Unknown suite cannot become absent proof; signer must control issuer method.",
+        "indeterminate": "Source wiring alone does not establish transport-wide equivalence.",
+        "false_success": "Transport authentication cannot satisfy missing required document proof."
+      },
+      "coverage": "native-execution-pending"
+    }
+  ],
+  "ambiguities": [
+    {
+      "id": "ENG-AMB-001",
+      "subject": "APV-014",
+      "disposition": "Conditional SHOULD; examine APV-022 waiver before finding violation.",
+      "owner": "sankarshanmukhopadhyay"
+    },
+    {
+      "id": "ENG-AMB-002",
+      "subject": "Runtime or deployment authority vs credential verifier input",
+      "disposition": "Component verification does not establish current action authority, live status or composition. Keep WP10 separately gated.",
+      "owner": "sankarshanmukhopadhyay"
+    },
+    {
+      "id": "ENG-AMB-003",
+      "subject": "Time and revocation bounds",
+      "disposition": "Use pinned normative expiry horizon and configured skew; no invented instant revocation requirement.",
+      "owner": "sankarshanmukhopadhyay"
+    }
+  ]
+}

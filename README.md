@@ -127,3 +127,13 @@ Upstream remains authoritative. The Lab owns only its experimental compositions,
 ## License
 
 Unless otherwise stated in an individual artifact, repository content is made available under the terms in [LICENSE](LICENSE).
+
+
+## DTG/VTI engineering assessment
+
+The [engineering assessment](analysis/dtg-engineering-assessment.md) records source-pinned
+oracles, native observations, attribution corrections and unresolved gates for programme
+[#259](https://github.com/sankarshanmukhopadhyay/trust-protocol-interop-lab/issues/259).
+Use the [reproduction guide](experiments/dtg-engineering-baseline/README.md) to run the
+locked baseline and inspect its bounded evidence. Component test results do not confer
+upstream conformance, deployment assurance or independent certification.
