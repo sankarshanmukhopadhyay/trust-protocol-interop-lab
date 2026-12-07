@@ -26,6 +26,10 @@ jobs:
       - name: Test pinned engineering inventory failure controls
         run: python -m unittest tests.test_dtg_engineering_inventory -v
 
+      - name: Test A/B target attribution and member contracts
+        run: |
+          python -m unittest tests.test_run_current_openvtc_ab_member tests.test_openvtc_ab_workflow_characterization tests.test_vetted_admission_evidence -v
+
       - name: Validate catalog
         run: python scripts/validate_catalog.py
 

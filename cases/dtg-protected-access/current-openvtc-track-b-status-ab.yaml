@@ -1,7 +1,7 @@
 evidence_class: runtime-upstream-observation
 implementation:
   repository: OpenVTC/verifiable-trust-infrastructure
-  revision: 76eae3f8093cc09fc6d47428833a158e326a981f
+  revision: 3551ceda3431707b2364eae6d30d50d94cec29dc
 experiment:
   kind: positive-control
   expected_join: must-detect
@@ -23,7 +23,7 @@ surface_producers:
   status_handle: OpenVTC/verifiable-trust-infrastructure
   status_endpoint: OpenVTC/verifiable-trust-infrastructure
 assurance_boundary: >-
-  Clean-room positive control at VTI 76eae3f: the same verifier-facing status-list
+  Clean-room positive control at VTI 3551ceda: the same verifier-facing status-list
   purpose and endpoint are intentionally observable in both contexts and MUST be
   detected as shared. This establishes target-attributable observability, not a privacy
   defect. Policy-discovery and Trust Task surfaces remain not-evidenced by this slice.

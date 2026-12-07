@@ -109,3 +109,34 @@ Otherwise new assurance work should normally add a declarative case/experiment, 
 The Lab can now add a normal assurance proposition without normally creating a new end-to-end Actions architecture. Where the proposition fits an existing execution class, it should add case/configuration/assertion data or a registered producer. A bespoke workflow remains appropriate only when the runtime, privilege, external dependency, evidence or claim boundary is materially distinct.
 
 That is the intended steady state: **shared mechanics where proven equivalent, explicit isolation where meaning or evidence differs.**
+
+
+## Target attribution correction (WP03, #262)
+
+The reusable A/B runner now requires explicit `--target-repository` and
+`--target-revision`. `--check-contract` validates those inputs against the member
+characterization and manifest before build or execution. Execution additionally
+requires `--checkout`, verifies origin, actual HEAD, a clean tree and lock identity
+before/after capture and export, and rejects nonempty output directories. Runtime
+context identities must agree with the manifest; exported pins, provenance,
+requirements, surfaces and experiment must agree with the capture.
+
+Track B status/task now explicitly characterize the workflow-selected September
+revision `3551ceda3431707b2364eae6d30d50d94cec29dc`; this is a new producer run at that
+historical target, not a change to the November engineering assessment epoch. The
+expected status positive control (join detected) and task case (join not detected)
+are unchanged and must be re-established by the corrected run. A new revision cannot
+be admitted merely by overriding workflow inputs. Track B policy retains its deeper
+DPIP/RAHP specialist path; the generic runner continues to refuse it.
+
+Historical #243 task/status exports declaring `76eae3f` while the jobs checked out
+`3551ceda` remain quarantined for target attribution. Do not relabel those bytes or
+infer an upstream runtime defect. Corrected producer results supersede attribution
+only for their own new execution. Author tests use both the actual capture/export
+CLI with synthetic contexts and isolated Git identity/dirty-tree controls; those
+controls do not establish target-native privacy or conformance.
+
+Reproduction: use the calling workflow's explicit target and member arguments in
+`.github/workflows/reusable-current-openvtc-ab-evidence.yml`. The read-only
+`--check-contract` mode validates admission without running target code. Target
+builds still require the recorded native prerequisites and dependency availability.

@@ -42,7 +42,7 @@ class VettedAdmissionEvidenceTests(unittest.TestCase):
         self.assertNotIn('"ticket_secret"', source)
         self.assertNotIn('"ticket_code"', source)
         executed = yaml.safe_load((ROOT / "cases/dtg-protected-access/current-openvtc-vetted-admission-ab.yaml").read_text())
-        self.assertIn("Fresh ticket fingerprints", executed["assurance_boundary"])
+        self.assertIn("No raw ticket secret", executed["assurance_boundary"])
 
     def test_detector_still_flags_a_deliberately_seeded_correlator(self):
         capture = load_capture_module()

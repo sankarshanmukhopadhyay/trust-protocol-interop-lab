@@ -148,6 +148,10 @@ def build_capture(manifest: dict[str, Any]) -> dict[str, Any]:
     experimental_design = build_experimental_design(contexts) if methodology_gate == DPIP_METHODOLOGY_GATE else None
 
     a_doc, b_doc = run_context("A", contexts["A"]), run_context("B", contexts["B"])
+    if evidence_class == "runtime-upstream-observation":
+        for name, doc in (("A", a_doc), ("B", b_doc)):
+            if (doc.get("implementation_repository"), doc.get("implementation_revision")) != (repository, revision):
+                raise ValueError(f"context {name} target identity differs from manifest")
     contract = load_yaml(CONTRACT)
     requirements: dict[str, Any] = {}
     derivations = manifest.get("derivations", {}) if isinstance(manifest.get("derivations", {}), dict) else {}
