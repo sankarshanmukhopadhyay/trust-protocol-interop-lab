@@ -114,3 +114,8 @@ it compiles and tests target code under bounded resources, retains blocked resul
 and never promotes acquisition success to runtime assurance. It uses the same runner
 and lock identities as the commands above. Native results are uploaded even when a
 command fails; the job remains unsuccessful in that case.
+
+The VTA library build and test execution have separate command budgets. A failed
+prebuild leaves the library suite unexecuted and the baseline unsuccessful. The
+VTA Clippy command follows the pinned upstream `rest` lane with `--all-targets`
+and warnings denied. Earlier `--lib` lint results remain historical observations.

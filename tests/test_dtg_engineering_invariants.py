@@ -46,9 +46,9 @@ def verify_native_archive(path):
             raise ValueError('wrong native subject')
         if doc['target']['lock_sha256'] != '005ac82537244c460d47450bacdcdb553c6526d8595f64ff6320cc37daf41572':
             raise ValueError('wrong native lock')
-        current_runner = ROOT / 'experiments/dtg-engineering-baseline/run.py'
-        if hashlib.sha256(current_runner.read_bytes()).hexdigest() != doc['runner_sha256']:
-            raise ValueError('executed runner differs from retained source')
+        # These archives record the historical runner, not the working tree.
+        if doc['runner_sha256'] != '41e5481e0170062267da4929f85c83c65f0dc0f1494707cfe5bbbcdfeb58ca3a':
+            raise ValueError('unexpected historical runner digest')
         if doc['result'] != 'observed' or doc['source_and_lock_integrity'] != 'verified':
             raise ValueError('native baseline not established')
         commands = {r['id']:r for r in doc['commands']}

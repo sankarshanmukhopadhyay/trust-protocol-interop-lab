@@ -92,10 +92,11 @@ def main():
             all_ok = run('restored_depth_control', ['cargo','+1.95.0','test','--locked','--test','authority_chain','a_chain_deeper_than_the_ceiling_is_refused','--','--exact'], test=True) and all_ok
         else:
             prefix = ['cargo','+1.95.0','test','--locked','-p','vta-service','--no-default-features','--features','rest']
-            all_ok = run('vta_library', [*prefix,'--lib'], test=True) and all_ok
+            built = run('vta_library_build', [*prefix, '--lib', '--no-run'])
+            all_ok = built and run('vta_library', [*prefix, '--lib'], test=True) and all_ok
             all_ok = run('vta_idempotency', [*prefix,'--test','it','idempotency_trust_task::'], test=True) and all_ok
             all_ok = run('vta_accepted_ids', [*prefix,'--test','it','accepted_ids_record::'], test=True) and all_ok
-            all_ok = run('vta_clippy',['cargo','+1.95.0','clippy','--locked','-p','vta-service','--lib','--no-default-features','--features','rest','--','-D','warnings']) and all_ok
+            all_ok = run('vta_clippy',['cargo','+1.95.0','clippy','--locked','-p','vta-service','--all-targets','--no-default-features','--features','rest','--','-D','warnings']) and all_ok
         # Static unsafe census is inventory, not a vulnerability finding.
         sources = sorted(checkout.rglob('*.rs'))
         unsafe = []
