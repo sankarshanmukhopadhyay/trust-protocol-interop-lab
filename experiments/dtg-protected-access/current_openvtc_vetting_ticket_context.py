@@ -194,12 +194,15 @@ def main() -> int:
     parser.add_argument("--applicant", required=True)
     args = parser.parse_args()
     checkout = Path(os.environ["OPENVTC_CHECKOUT"]).resolve()
+    revision = subprocess.check_output(["git", "-C", str(checkout), "rev-parse", "HEAD"], text=True).strip()
     observed = run_probe(checkout, args.community, args.vetter, args.applicant)
     assert observed.pop("raw_secret_exported") is False
     assert observed.pop("ticket_live") is True
     executed = sorted(observed)
     print(json.dumps({
         "run_id": f"vetted-admission-{args.context.lower()}",
+        "implementation_repository": "OpenVTC/openvtc",
+        "implementation_revision": revision,
         "producer_component": "OpenVTC/openvtc::openvtc-core::vetting",
         "executed_surfaces": executed,
         "observations": observed,
