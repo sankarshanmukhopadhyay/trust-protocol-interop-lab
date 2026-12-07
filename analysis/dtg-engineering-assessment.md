@@ -104,6 +104,8 @@ this distinction. This consumer-path review narrowed the oracle before admission
 
 The [hosted retry](https://github.com/sankarshanmukhopadhyay/trust-protocol-interop-lab/actions/runs/47752289763) retained artifact `16032948023`. I verified the archive SHA-256 and every listed file digest. The partial library count is diagnostic only. Clippy diagnostics include unused items and needless returns. The Lab exercised `--lib`, while the pinned upstream `rest` lint lane uses `--all-targets`. Keep the failed result and evaluate that lane separately before deciding whether failures extend to the upstream contract.
 
+Hosted run [47760469234](https://github.com/sankarshanmukhopadhyay/trust-protocol-interop-lab/actions/runs/47760469234) validated PR head `73867f1868694004950a9f974464ef5e04583abf`. Both archive SHA-256 digests and all manifest entries verified. VTI artifact `16037295915` records 2,102 library, 11 idempotency and 3 accepted-ID tests passed, with successful locked prebuild and upstream-aligned `rest` Clippy. Credential artifact `16034516465` records 209 no-default and 232 all-feature tests passed, successful Clippy and the expected mutation failure followed by a passing restored control. Both report verified source and lock integrity. The earlier timeout and `--lib` lint failure remain attributable to their original invocation.
+
 ## Supplemental analysis disposition
 
 [Redacted analysis](../evidence/dtg-engineering-baseline/supplemental-analysis.json)
@@ -139,8 +141,7 @@ the safe status here; their hashes identify the author-side originals.
 
 ## Gate and later-work disposition
 
-G1 remains open while VTI native execution, analysis reconciliation and acceptance
-are incomplete. No later work package is admitted merely because its issue is open.
+G1 remains open pending advisory and scope disposition and explicit admission decisions. No later work package is admitted merely because its issue is open.
 
 | WP | Decision required after baseline reconciliation |
 |---|---|
