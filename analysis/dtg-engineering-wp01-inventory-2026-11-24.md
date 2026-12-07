@@ -115,3 +115,22 @@ For #243 Track B task and status, historical job logs show checkout of 3551ceda3
 ## WP02/03 admission inputs
 
 Pinned VTI WD0.2.0, Credentials WD0.6.0, Trust Tasks WD0.7.0 are working drafts. VTI Appendix F is informative, not a waiver. F.1 authority encoding; F.2 replay, freshness and versioning; F.3 delivery/session/resolution; F.4 audit and identifiers; F.5 community authority; F.6 custody; F.7 closed; F.5a administrative authority. Map actual clauses in WP02. Upstream #1641 and #1684 closed; treat bearer retirement as regression hypothesis, not open defect. Existing VTI CI includes nextest, separate VTC tests, feature matrix, locked MSRV, cargo-deny, scheduled advisories, fuzz build/run, transport harnesses, enclave and mobile builds. Credentials CI includes clippy, default/all/no-default tests, package and MSRV checks. WP03 must reuse those paths and distinguish upstream results from independent reruns. Mobile/WASM/platform-specific build and standalone enclave proxy are conditional, outside this Linux dependency inventory; explicitly admit if required. Security policy alternate locations remain unverified; no sensitive publication authorized. Full call-path verification belongs to WP02/03, not inferred from module inventory.
+
+## Final artifact verification and acceptance boundary — 2026-12-07
+
+Downloaded final-head inventory artifact 14889145632 from run 45323994033.
+Archive SHA-256 `5e1d0ec872c91287d58341864a63787cb04095f3710598032403dd00b14874df`
+matches the Actions-reported digest; all 161 SHA256SUMS entries verified against
+archive bytes. This is author-side integrity verification, not independent review.
+Inventory and Repository assurance runs 45323994033 / 45323994071 succeeded at
+`590448770907fa32304781a3bd4047653e96391b`. Subsequent commits require their own CI.
+
+`python -m unittest tests.test_dtg_engineering_inventory -v` exercises failed and
+missing commands, timeout, wrong checkout identity, dirty tree, failed tree acquisition,
+and invalid/missing/unpaired lock arguments. The matching source-acquisition control
+succeeds. These controls test collector sensitivity, not upstream runtime behavior.
+
+Live main rules require PR integration, linear history, resolved threads and current
+`validate`; required approving-review count is zero. No independent review is claimed.
+WP02 owns full clause-to-entry-point mapping; WP03 owns native baseline and historical
+target-binding repair. All original source pins and lock bytes are preserved.
