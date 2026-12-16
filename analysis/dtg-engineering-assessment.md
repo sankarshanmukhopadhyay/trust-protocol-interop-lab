@@ -145,14 +145,19 @@ G1 remains open pending per-signal advisory applicability and acceptance of the
 bounded later-work admission decisions below. No later work package is admitted
 merely because its issue is open.
 
-The current scan record contains aggregate package/version counts and report digests,
-not a public per-advisory feature/path mapping. The observed `simd` backend narrows
-one local configuration only. Therefore the three unignored cargo-deny signals and
-the remaining cargo-audit inventory cannot be marked inapplicable or cleared for
-the exercised profile from this record. WP03 owns a redacted, package-specific
-applicability examination against the pinned `rest` graph and credential profiles;
-unknown applicability remains unresolved. No new upstream vulnerability finding or
-risk acceptance is inferred from these signals.
+The [retained graph-scope rerun](../evidence/dtg-engineering-baseline/advisory-2026-12-16/README.md)
+binds individual cargo-audit signals to pinned package/version and selected Linux
+normal/build dependency graphs. The credential vulnerability signal matches both
+selected graphs. Three of 19 VTI vulnerability signals match the VTA `rest` graph;
+16 are outside that selected graph. The matched VTI signals include two versions of
+curve25519-dalek and crypto-bigint; a dependency match does not prove that the
+vulnerable API is used. The observed `simd` backend narrows one local configuration
+only. The new yanked-warning count differs from the earlier scan; the prior
+observation is preserved. Cargo-deny's three unignored package/version policy
+signals still lack a retained per-signal mapping. WP03 retains applicability and
+upstream risk acceptance as unresolved, with `sankarshanmukhopadhyay` owning the
+Lab's further source/path examination. No upstream vulnerability finding or risk
+acceptance is inferred from scanner output.
 
 ### Provisional G1 execution decisions
 

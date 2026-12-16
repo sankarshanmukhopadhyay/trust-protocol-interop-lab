@@ -129,7 +129,8 @@ and the VTA `rest` profile, with normal/build edges. Each result records the sou
 revision, lock digest, database revision, raw report and graph digests, advisory
 identifier, package/version and selected graph membership. CI runs parser failure
 controls; the hosted workflow retains its raw inputs and output with SHA256SUMS for
-30 days, including partial outputs if the job fails.
+30 days, including partial outputs if the job fails. The successful pinned run is
+also retained under [advisory evidence](../../evidence/dtg-engineering-baseline/advisory-2026-12-16/README.md).
 
 From a clean checkout with Rust 1.95.0 and cargo-audit 0.23.0 installed, rerun the
 workflow via GitHub Actions at a fixed TPIL commit. The exact commands and graph
