@@ -119,3 +119,25 @@ The VTA library build and test execution have separate command budgets. A failed
 prebuild leaves the library suite unexecuted and the baseline unsuccessful. The
 VTA Clippy command follows the pinned upstream `rest` lane with `--all-targets`
 and warnings denied. Earlier `--lib` lint results remain historical observations.
+
+## Advisory graph scope
+
+The `DTG engineering advisory graph scope` workflow reruns cargo-audit 0.23.0
+against the frozen RustSec database revision and exact target locks. It captures
+selected Linux dependency graphs for the credential no-default/all-features profiles
+and the VTA `rest` profile, with normal/build edges. Each result records the source
+revision, lock digest, database revision, raw report and graph digests, advisory
+identifier, package/version and selected graph membership. CI runs parser failure
+controls; the hosted workflow retains its raw inputs and output with SHA256SUMS for
+30 days, including partial outputs if the job fails. The successful pinned run is
+also retained under [advisory evidence](../../evidence/dtg-engineering-baseline/advisory-2026-12-16/README.md).
+
+From a clean checkout with Rust 1.95.0 and cargo-audit 0.23.0 installed, rerun the
+workflow via GitHub Actions at a fixed TPIL commit. The exact commands and graph
+profiles are in `.github/workflows/dtg-engineering-advisory-scope.yml`. Preserve
+the original December scan and compare the new report to it; a matching count is
+not proof of matching package or advisory identities. Graph inclusion establishes
+dependency membership only. Cargo features, target-specific compilation, vulnerable
+API reachability, deployment configuration, exploitability, and cargo-deny policy
+judgments still require a reasoned per-signal disposition in #262. Missing, changed
+or unparsed scanner results fail the workflow rather than yielding a clean result.

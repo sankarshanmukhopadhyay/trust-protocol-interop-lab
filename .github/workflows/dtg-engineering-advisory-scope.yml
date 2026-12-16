@@ -1,0 +1,80 @@
+name: DTG engineering advisory graph scope
+on:
+  pull_request:
+    paths:
+      - 'experiments/dtg-engineering-baseline/advisory_scope.py'
+      - 'tests/test_dtg_engineering_advisory_scope.py'
+      - '.github/workflows/dtg-engineering-advisory-scope.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: credentials
+            repository: OpenVTC/dtg-credentials
+            revision: cbae70f8b4d3686b982e1358bf5bb389ea08a599
+          - target: vti
+            repository: OpenVTC/verifiable-trust-infrastructure
+            revision: 2316fbd2f64a5e33f7fff06df7efec2aec4f269c
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install exact scan toolchain
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal
+          cargo +1.95.0 install cargo-audit --version 0.23.0 --locked
+      - uses: actions/checkout@v7
+        with:
+          repository: ${{ matrix.repository }}
+          ref: ${{ matrix.revision }}
+          path: build/native-target
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: RustSec/advisory-db
+          ref: 7720381ba9643c278c87f0a39c94c5e129d1522d
+          path: build/advisory-db
+          persist-credentials: false
+      - name: Supply retained standalone credential lock
+        if: matrix.target == 'credentials'
+        run: cp experiments/dtg-engineering-inventory/locks/dtg-credentials-cbae70f8.Cargo.lock build/native-target/Cargo.lock
+      - name: Capture scanner and selected graphs
+        env:
+          SCOPE_TARGET: ${{ matrix.target }}
+        run: |
+          mkdir -p build/advisory-scope
+          set +e
+          (cd build/native-target && cargo +1.95.0 audit --db ../advisory-db --no-fetch --json) > build/advisory-scope/audit.json 2> build/advisory-scope/audit.stderr
+          audit_exit=$?
+          set -e
+          if [ "$audit_exit" -ne 0 ] && [ "$audit_exit" -ne 1 ]; then
+            echo "cargo audit execution failed: $audit_exit" >&2
+            exit "$audit_exit"
+          fi
+          if [ "$SCOPE_TARGET" = credentials ]; then
+            (cd build/native-target && cargo +1.95.0 tree --locked --no-default-features --target x86_64-unknown-linux-gnu --edges normal,build --prefix none --format '{p}') > build/advisory-scope/no-default.txt
+            (cd build/native-target && cargo +1.95.0 tree --locked --all-features --target x86_64-unknown-linux-gnu --edges normal,build --prefix none --format '{p}') > build/advisory-scope/all-features.txt
+            python experiments/dtg-engineering-baseline/advisory_scope.py --target credentials --checkout build/native-target --database build/advisory-db --audit build/advisory-scope/audit.json --graph no-default build/advisory-scope/no-default.txt --graph all-features build/advisory-scope/all-features.txt --output build/advisory-scope/scope.json
+          else
+            (cd build/native-target && cargo +1.95.0 tree --locked -p vta-service --no-default-features --features rest --target x86_64-unknown-linux-gnu --edges normal,build --prefix none --format '{p}') > build/advisory-scope/vta-rest.txt
+            python experiments/dtg-engineering-baseline/advisory_scope.py --target vti --checkout build/native-target --database build/advisory-db --audit build/advisory-scope/audit.json --graph vta-rest build/advisory-scope/vta-rest.txt --output build/advisory-scope/scope.json
+          fi
+          (cd build/advisory-scope && sha256sum audit.json audit.stderr *.txt scope.json > SHA256SUMS && sha256sum --check SHA256SUMS)
+      - name: Retain observations including failures
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: dtg-advisory-scope-${{ matrix.target }}
+          path: build/advisory-scope/
+          if-no-files-found: warn
+          retention-days: 30
