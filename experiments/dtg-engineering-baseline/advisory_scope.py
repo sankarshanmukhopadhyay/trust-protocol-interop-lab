@@ -34,12 +34,16 @@ def signals(doc):
     if not isinstance(doc, dict) or not isinstance(doc.get('vulnerabilities'), dict):
         raise ValueError('unrecognized cargo-audit report')
     found = []
-    for category, entries in [('vulnerability', doc['vulnerabilities'].get('list', []))]:
+    for category, entries in [('vulnerability', doc['vulnerabilities'].get('list'))]:
         if not isinstance(entries, list): raise ValueError('unrecognized vulnerability list')
+        if doc['vulnerabilities'].get('count') != len(entries) or doc['vulnerabilities'].get('found') != bool(entries):
+            raise ValueError('vulnerability summary differs from list')
         found.extend((category, item) for item in entries)
-    warnings = doc.get('warnings', {})
+    warnings = doc.get('warnings')
     if not isinstance(warnings, dict): raise ValueError('unrecognized warning set')
     for category, entries in warnings.items():
+        if category not in ('unmaintained', 'unsound', 'yanked'):
+            raise ValueError('unrecognized warning category')
         if not isinstance(entries, list): raise ValueError('unrecognized warning list')
         found.extend((category, item) for item in entries)
     result = []
@@ -51,7 +55,8 @@ def signals(doc):
             raise ValueError('signal missing package identity')
         # Yanked warnings may have no advisory ID. Keep their package and category.
         identifier = advisory.get('id') if isinstance(advisory, dict) else None
-        if identifier is not None and not isinstance(identifier, str): raise ValueError('invalid advisory ID')
+        if (category != 'yanked' and not isinstance(identifier, str)) or (identifier is not None and not isinstance(identifier, str)):
+            raise ValueError('missing or invalid advisory ID')
         result.append({'category': category, 'advisory_id': identifier,
                        'package': pkg['name'], 'version': pkg['version']})
     return result

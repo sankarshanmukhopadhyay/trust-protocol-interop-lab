@@ -16,7 +16,7 @@ spec.loader.exec_module(scope)
 
 class AdvisoryScopeControls(unittest.TestCase):
     def test_membership_never_becomes_applicability(self):
-        doc = {'vulnerabilities': {'list': [
+        doc = {'vulnerabilities': {'found': True, 'count': 2, 'list': [
             {'package': {'name': 'alpha', 'version': '1.0.0'}, 'advisory': {'id': 'RUSTSEC-2026-0001'}},
             {'package': {'name': 'beta', 'version': '2.0.0'}, 'advisory': {'id': 'RUSTSEC-2026-0002'}}]},
                'warnings': {'yanked': [{'package': {'name': 'gamma', 'version': '3.0.0'}}]}}
@@ -26,8 +26,10 @@ class AdvisoryScopeControls(unittest.TestCase):
         self.assertEqual({'unresolved'}, {r['applicability'] for r in rows})
 
     def test_missing_or_malformed_scanner_input_is_not_a_clean_result(self):
-        for doc in ({}, {'vulnerabilities': {'list': [{}]}},
-                    {'vulnerabilities': {'list': []}, 'warnings': {'unsound': {}}}):
+        for doc in ({}, {'vulnerabilities': {'found': True, 'count': 1, 'list': [{}]}, 'warnings': {}},
+                    {'vulnerabilities': {'found': False, 'count': 0, 'list': []}},
+                    {'vulnerabilities': {'found': False, 'count': 0, 'list': []}, 'warnings': {'unsound': {}}},
+                    {'vulnerabilities': {'found': True, 'count': 1, 'list': []}, 'warnings': {}}):
             with self.subTest(doc=doc), self.assertRaises(ValueError):
                 scope.assess(doc, {'rest': {('alpha', '1.0.0')}})
 
@@ -71,6 +73,19 @@ def verify_archive(data, target):
             raise ValueError('wrong database revision')
         if result['audit_sha256'] != hashlib.sha256(archive.read('audit.json')).hexdigest():
             raise ValueError('raw scan mismatch')
+        graphs = {}
+        for name, descriptor in result['graphs'].items():
+            data = archive.read(name + '.txt')
+            if hashlib.sha256(data).hexdigest() != descriptor['sha256']:
+                raise ValueError('graph digest mismatch')
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / 'graph.txt'
+                path.write_bytes(data)
+                graphs[name] = scope.graph(path)
+            if len(graphs[name]) != descriptor['package_count']:
+                raise ValueError('graph package count mismatch')
+        if result['signals'] != scope.assess(json.loads(archive.read('audit.json')), graphs):
+            raise ValueError('derived signal rows mismatch')
         if any(row['applicability'] != 'unresolved' for row in result['signals']):
             raise ValueError('unsupported applicability verdict')
         return result
