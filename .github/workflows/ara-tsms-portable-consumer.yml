@@ -1,0 +1,53 @@
+name: ARA TSMS portable consumer qualification
+
+on:
+  pull_request:
+    paths:
+      - 'experiments/ara-decision-resolution/**'
+      - 'cases/ara-minimum-executable-relationship/decision-resolution-vectors.json'
+      - 'tests/test_ara_decision_resolution_boundary.py'
+      - '.github/workflows/ara-tsms-portable-consumer.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/ara-decision-resolution/**'
+      - 'cases/ara-minimum-executable-relationship/decision-resolution-vectors.json'
+      - 'tests/test_ara_decision_resolution_boundary.py'
+
+permissions:
+  contents: read
+
+jobs:
+  portable-consumer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: lab
+      - uses: actions/checkout@v7
+        with:
+          repository: sankarshanmukhopadhyay/trust-graph-artifacts
+          ref: eb810384c03b86e55ea37352aa3e63f7a1138944
+          path: tga
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install portable-consumer validation dependencies
+        run: python -m pip install --disable-pip-version-check 'jsonschema[format]'
+      - name: Verify exact TGA pin and actual consumer path
+        run: |
+          test "$(git -C tga rev-parse HEAD)" = "eb810384c03b86e55ea37352aa3e63f7a1138944"
+          python tga/scripts/validate_decision_resolution_consumer.py
+      - name: Reproduce ARA semantic and portable controls
+        working-directory: lab
+        run: |
+          python -m unittest tests.test_ara_decision_resolution_boundary -v
+          python experiments/ara-decision-resolution/run.py --check
+          python experiments/ara-decision-resolution/qualify_portable_consumer.py --tga-root ../tga --output "$RUNNER_TEMP/ara-tsms-portable.json"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ara-tsms-portable-consumer
+          path: ${{ runner.temp }}/ara-tsms-portable.json
+          if-no-files-found: warn
